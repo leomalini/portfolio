@@ -61,6 +61,10 @@ export const translations: Translations = {
     en: "Optimizing loading and rendering performance on both front and back end.",
   },
 
+  globalsys_responsibility_6: {
+    pt: "Desenvolvimento web e de CMS para o Flamengo: páginas do site oficial do clube e a plataforma de gestão de conteúdo usada pela equipe para publicar notícias e materiais.",
+    en: "Web and CMS development for Flamengo: pages of the club's official website and the content management platform the team uses to publish news and media.",
+  },
   globalsys_position_2: { pt: "Estagiário Frontend", en: "Frontend Intern" },
   globalsys_period_2: { pt: "Jun 2024 – Ago 2025", en: "Jun 2024 – Aug 2025" },
   globalsys_responsibility2_1: {
@@ -209,8 +213,8 @@ export const translations: Translations = {
   outcome_4_desc: { pt: "Links de pagamento e lembretes sem esforço", en: "Payment links and reminders, effortlessly" },
   flamengo_title: { pt: "Flamengo · Hub Digital", en: "Flamengo · Digital Hub" },
   flamengo_desc: {
-    pt: "Hub digital do Clube de Regatas do Flamengo, com experiências interativas em tempo real para a torcida. Atuo no desenvolvimento da plataforma, com foco em estabilidade para muitos acessos simultâneos.",
-    en: "Clube de Regatas do Flamengo's digital hub, with real-time interactive experiences for fans. I work on the platform's development, focused on staying stable under many simultaneous users.",
+    pt: "Hub digital do Clube de Regatas do Flamengo. Atuo no desenvolvimento web do site oficial e no CMS que a equipe do clube usa para publicar e gerenciar conteúdo para milhões de torcedores.",
+    en: "Clube de Regatas do Flamengo's digital hub. I work on web development for the official website and on the CMS the club's team uses to publish and manage content for millions of fans.",
   },
   hero_badge: {
     pt: "Desenvolvedor Full Stack",
@@ -306,6 +310,7 @@ export const translations: Translations = {
     en: "Products I worked on at Globalsys, my own projects and client work.",
   },
   projects_work: { pt: "Na Globalsys", en: "At Globalsys" },
+  projects_visit: { pt: "Visitar site", en: "Visit website" },
   projects_more: { pt: "Outros projetos", en: "More projects" },
   project_role: { pt: "Minha atuação", en: "My role" },
   aguia_title: { pt: "Águia Branca Seminovos", en: "Águia Branca Seminovos" },

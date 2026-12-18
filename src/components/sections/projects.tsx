@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
@@ -137,6 +137,7 @@ const WorkProjects = () => {
   const items = [
     {
       key: "aguia",
+      url: "https://aguiabrancaseminovos.com.br/",
       icon: Car,
       gradient: "from-sky-500/25 via-primary/10 to-transparent",
       iconColor: "text-sky-500",
@@ -144,6 +145,7 @@ const WorkProjects = () => {
     },
     {
       key: "braveo",
+      url: "https://braveoshop.com.br/",
       icon: ShoppingBag,
       gradient: "from-violet-500/25 via-fuchsia-500/10 to-transparent",
       iconColor: "text-violet-500",
@@ -151,16 +153,17 @@ const WorkProjects = () => {
     },
     {
       key: "flamengo",
+      url: "https://www.flamengo.com.br/",
       icon: Trophy,
       gradient: "from-red-500/25 via-rose-500/10 to-transparent",
       iconColor: "text-red-500",
-      techs: ["Next.js", "React", "TypeScript"],
+      techs: ["Next.js", "React", "TypeScript", "CMS"],
     },
   ];
 
   return (
     <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ key, icon: Icon, gradient, iconColor, techs }, i) => (
+      {items.map(({ key, url, icon: Icon, gradient, iconColor, techs }, i) => (
         <Reveal key={key} delay={i * 0.08}>
           <SpotlightCard className="h-full">
             <div className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${gradient}`} aria-hidden />
@@ -173,13 +176,26 @@ const WorkProjects = () => {
                   Globalsys
                 </span>
               </div>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight">{t(`${key}_title`)}</h3>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="after:absolute after:inset-0 after:content-['']"
+                >
+                  {t(`${key}_title`)}
+                </a>
+              </h3>
               <p className="mt-2 text-muted-foreground text-pretty">{t(`${key}_desc`)}</p>
               <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                 {techs.map((tech) => (
                   <Tag key={tech}>{tech}</Tag>
                 ))}
               </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                {t("projects_visit")}
+                <ArrowUpRight className="size-4 transition-transform group-hover/spot:-translate-y-0.5 group-hover/spot:translate-x-0.5" />
+              </span>
             </div>
           </SpotlightCard>
         </Reveal>

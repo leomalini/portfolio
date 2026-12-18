@@ -30,7 +30,7 @@ export const useExperiences = (): Experience[] => {
           current: true,
           title: t("globalsys_position"),
           period: t("globalsys_period"),
-          responsibilities: [1, 2, 3, 4, 5].map((n) =>
+          responsibilities: [1, 2, 3, 4, 5, 6].map((n) =>
             t(`globalsys_responsibility_${n}`)
           ),
           technologies: [
@@ -40,6 +40,7 @@ export const useExperiences = (): Experience[] => {
             "C#",
             ".NET",
             "GraphQL",
+            "CMS",
             "Tailwind CSS",
           ],
         },
