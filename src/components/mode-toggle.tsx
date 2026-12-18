@@ -1,30 +1,25 @@
 "use client";
 
-import React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function ModeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
+  const { t } = useLanguage();
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={toggleTheme}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className="rounded-full"
+      aria-label={t("nav_toggle_theme")}
+      title={t("nav_toggle_theme")}
     >
-      {resolvedTheme === "dark" ? (
-        <Sun className="size-5" />
-      ) : (
-        <Moon className="size-5" />
-      )}
-      <span className="sr-only">Toggle theme</span>
+      <Sun className="size-[18px] hidden dark:block" />
+      <Moon className="size-[18px] dark:hidden" />
     </Button>
   );
 }

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import { FloatingNav } from "@/components/ui/navbar";
-import { navItems } from "@/utils/nav-items";
-import Footer from "@/components/footer";
 import { Analytics } from "@vercel/analytics/next";
+import { Header } from "@/components/ui/navbar";
+import Footer from "@/components/footer";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,18 +18,51 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Leonardo Malini Coradini, desenvolvedor Full Stack (React, Next.js, TypeScript, C# e .NET). Veja projetos, experiência e entre em contato.";
+
 export const metadata: Metadata = {
-  title: "Leonardo Malini Coradini",
-  description: "...",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Desenvolvedor Full Stack`,
+    template: `%s | ${site.shortName}`,
+  },
+  description,
   keywords: [
-    "Web",
-    "FrontEnd Portfolio",
-    "Malini",
-    "Coradini",
-    "React Portfolio",
-    "Front Porfolio",
-    "FrontEnd Developer",
-    "FrontEnd Developer Portfolio",
+    "Leonardo Malini Coradini",
+    "Desenvolvedor Full Stack",
+    "Full Stack Developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "C#",
+    ".NET",
+    "Portfólio",
+    "Espírito Santo",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    alternateLocale: "en_US",
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} | Desenvolvedor Full Stack`,
+    description,
+    images: [{ url: "/images/profile.jpeg", width: 400, height: 400 }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name} | Desenvolvedor Full Stack`,
+    description,
+    images: ["/images/profile.jpeg"],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
 };
 
@@ -39,9 +72,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <LanguageProvider>
           <ThemeProvider
@@ -50,12 +83,10 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <FloatingNav navItems={navItems} />
-            <main className="min-h-screen flex flex-col gap-6  items-center justify-center space-y-12 px-10 py-10 pt-20 md:pt-32">
-              {children}
-              <Analytics />
-            </main>
+            <Header />
+            <main id="content">{children}</main>
             <Footer />
+            <Analytics />
           </ThemeProvider>
         </LanguageProvider>
       </body>

@@ -1,88 +1,125 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
-import { cn } from "@/lib/utils";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ModeToggle } from "../mode-toggle";
-import { Menu, Home } from "lucide-react";
-import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./sheet";
-import { DialogTitle } from "@radix-ui/react-dialog";
-import { type FloatingNavProps } from "@/types/floating-nav.type";
+import { Menu } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { sections } from "@/lib/site";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { ModeToggle } from "../mode-toggle";
 import { LangSwitcher } from "../language-switcher";
+import { Button } from "./button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "./sheet";
 
-export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
-  const { scrollYProgress } = useScroll();
-  const [visible, setVisible] = useState(true);
+export const Header = () => {
   const { t } = useLanguage();
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (scrollYProgress.get() === 0) {
-        setVisible(true);
-      }
-    };
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    const unsubscribe = scrollYProgress.on("change", handleScroll);
-    return () => unsubscribe();
-  }, [scrollYProgress]);
-
-  useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      const direction = current - (scrollYProgress.getPrevious() ?? 0);
-
-      if (scrollYProgress.get() > 0.05) {
-        setVisible(direction < 0);
-      }
-    }
-  });
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        initial={{ opacity: 1, y: -100 }}
-        animate={{ y: visible ? 0 : -100, opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
-        className={cn(
-          "flex fixed top-10 inset-x-0 mx-auto border border-transparent dark:border-white/[0.2] rounded-full bg-card shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-40 pr-4 pl-4 py-2 items-center justify-between w-full max-w-sm",
-          className
-        )}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 border-b",
+        scrolled
+          ? "bg-background/75 backdrop-blur-lg border-border"
+          : "bg-transparent border-transparent"
+      )}
+    >
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
-        <Link href="/" className="sm:hidden">
-          <Home className="size-5" />
+        {t("nav_skip")}
+      </a>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
+        <Link
+          href="#top"
+          className="flex items-center gap-2.5 font-semibold tracking-tight"
+        >
+          <span className="grid size-8 place-items-center rounded-lg bg-foreground text-background font-mono text-xs">
+            LC
+          </span>
+          <span className="hidden sm:inline">Leonardo Coradini</span>
         </Link>
 
-        <div className="hidden sm:flex space-x-4">
-          {navItems.map((navItem, idx) => (
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main">
+          {sections.map(({ id, key }) => (
             <Link
-              key={`link=${idx}`}
-              href={navItem.link}
-              className="relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500"
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-sm transition-colors",
+                active === id
+                  ? "bg-accent text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
-              <span className="text-sm">{t(navItem.key)}</span>
+              {t(key)}
             </Link>
           ))}
-        </div>
+        </nav>
 
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center gap-1">
           <LangSwitcher />
           <ModeToggle />
+          <Button asChild size="sm" className="ml-2 hidden md:inline-flex rounded-full">
+            <Link href="#contact">{t("hero_cta_contact")}</Link>
+          </Button>
           <Sheet>
-            <SheetTrigger className="sm:hidden">
-              <Menu className="size-5" />
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden rounded-full"
+                aria-label={t("nav_open_menu")}
+              >
+                <Menu className="size-5" />
+              </Button>
             </SheetTrigger>
-            <SheetContent side="right">
-              <DialogTitle />
-              <nav className="grid gap-6 text-lg font-medium">
-                {navItems.map((item) => (
-                  <SheetClose asChild key={item.key}>
-                    <Link href={item.link} className={cn("text-foreground")}>
-                      {t(item.key)}
+            <SheetContent side="right" className="w-72">
+              <SheetTitle className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Menu
+              </SheetTitle>
+              <nav className="mt-8 grid gap-1" aria-label="Mobile">
+                {sections.map(({ id, key }) => (
+                  <SheetClose asChild key={id}>
+                    <Link
+                      href={`#${id}`}
+                      className={cn(
+                        "rounded-lg px-3 py-3 text-lg transition-colors hover:bg-accent",
+                        active === id && "bg-accent"
+                      )}
+                    >
+                      {t(key)}
                     </Link>
                   </SheetClose>
                 ))}
@@ -90,7 +127,7 @@ export const FloatingNav = ({ navItems, className }: FloatingNavProps) => {
             </SheetContent>
           </Sheet>
         </div>
-      </motion.div>
-    </AnimatePresence>
+      </div>
+    </header>
   );
 };

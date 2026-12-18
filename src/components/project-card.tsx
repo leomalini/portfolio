@@ -1,8 +1,10 @@
-import Link from "next/link";
+"use client";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { GitHubIcon } from "./icons/github-icon";
-import { ProjectCardProps } from "@/types/project-card.type";
-import { ExternalLink } from "lucide-react";
+import { Tag } from "./tag";
+import { type ProjectCardProps } from "@/types/project-card.type";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export const ProjectCard = ({
   description,
@@ -12,55 +14,70 @@ export const ProjectCard = ({
   urlRepository,
   urlSite,
 }: ProjectCardProps) => {
+  const { t } = useLanguage();
+  const primaryUrl = urlSite || urlRepository;
+
   return (
-    <div className="rounded-lg border bg-card text-card-foreground shadow-sm h-full flex flex-col group">
-      <div className="p-4">
-        <div className="overflow-hidden rounded-lg w-full h-[11.25rem]">
-          <Image
-            src={img}
-            alt="project-thumbnail"
-            width={600}
-            height={250}
-            className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"
-          />
-        </div>
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
+      <div className="relative aspect-[16/9] overflow-hidden border-b bg-muted">
+        <Image
+          src={img}
+          alt={`${t("project_screenshot_alt")} ${title}`}
+          fill
+          sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        />
       </div>
-      <div className="flex flex-col space-y-1.5 p-6 pt-0 pb-3 flex-grow">
-        <h3 className="text-2xl font-semibold leading-none tracking-tight">
-          <div className="flex gap-2 items-center">{title}</div>
-        </h3>
-        <p className="text-sm text-muted-foreground">{description}</p>
-        <div className="items-center  pt-2 flex flex-wrap gap-2">
-          {techs.map((tech, index) => (
-            <div
-              key={index}
-              className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80"
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-semibold tracking-tight">
+          {primaryUrl ? (
+            <a
+              href={primaryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="after:absolute after:inset-0 focus-visible:outline-none"
             >
-              {tech}
-            </div>
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+        <p className="mt-2 text-sm text-muted-foreground text-pretty">
+          {description}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {techs.map((tech) => (
+            <Tag key={tech}>{tech}</Tag>
           ))}
         </div>
+
+        <div className="relative z-10 mt-auto flex items-center gap-4 pt-5 text-sm font-medium">
+          {urlSite && (
+            <a
+              href={urlSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-primary hover:underline underline-offset-4"
+            >
+              {t("project_live")}
+              <ArrowUpRight className="size-4" />
+            </a>
+          )}
+          {urlRepository && (
+            <a
+              href={urlRepository}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+            >
+              <GitHubIcon className="size-4" />
+              {t("project_code")}
+            </a>
+          )}
+        </div>
       </div>
-      <div className="p-2 mt-auto flex flex-row justify-end gap-2">
-        {urlSite && (
-          <Link
-            href={urlSite}
-            target="_blank"
-            className="bg-muted p-3 flex items-center justify-center rounded-full dark:hover:bg-white hover:bg-black dark:hover:text-black hover:text-white transition-all duration-300 hover:scale-105"
-          >
-            <ExternalLink className="size-8" />
-          </Link>
-        )}
-        {urlRepository && (
-          <Link
-            href={urlRepository}
-            target="_blank"
-            className="bg-muted p-2 rounded-full dark:hover:bg-white hover:bg-black dark:hover:text-black hover:text-white transition-all duration-300 hover:scale-105"
-          >
-            <GitHubIcon />
-          </Link>
-        )}
-      </div>
-    </div>
+    </article>
   );
 };

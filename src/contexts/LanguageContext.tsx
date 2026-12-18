@@ -31,7 +31,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
 
   useEffect(() => {
     localStorage.setItem("language", language);
-    document.documentElement.lang = language;
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
   }, [language]);
 
   const t = (key: string): string => {

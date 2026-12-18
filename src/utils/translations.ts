@@ -2,203 +2,273 @@ import { type Translations } from "@/types/language.type";
 
 export const translations: Translations = {
   // Navegação
-  home: {
-    pt: "Início",
-    en: "Home",
+  nav_about: { pt: "Sobre", en: "About" },
+  nav_experience: { pt: "Experiência", en: "Experience" },
+  nav_projects: { pt: "Projetos", en: "Projects" },
+  nav_tech: { pt: "Tecnologias", en: "Tech stack" },
+  nav_contact: { pt: "Contato", en: "Contact" },
+  nav_open_menu: { pt: "Abrir menu", en: "Open menu" },
+  nav_toggle_theme: { pt: "Alternar tema", en: "Toggle theme" },
+  nav_toggle_language: {
+    pt: "Switch to English",
+    en: "Mudar para português",
   },
-  experiences: {
-    pt: "Experiências",
-    en: "Experiences",
-  },
-  tech: {
-    pt: "Tecnologias",
-    en: "Technologies",
-  },
+  nav_skip: { pt: "Pular para o conteúdo", en: "Skip to content" },
 
-  // Seção Hero/Introdução
-  hero_greeting: {
-    pt: "Olá, me chamo",
-    en: "Hello, my name is",
+  // Hero
+  hero_badge: {
+    pt: "Disponível para projetos freelance",
+    en: "Available for freelance projects",
   },
-  hero_name: {
-    pt: "Leonardo!",
-    en: "Leonardo!",
+  hero_greeting: { pt: "Olá, eu sou o", en: "Hi, I'm" },
+  hero_role: { pt: "Desenvolvedor Full Stack", en: "Full Stack Developer" },
+  hero_headline: {
+    pt: "Construo produtos web completos, do front ao back, com foco em experiência do usuário e performance.",
+    en: "I build complete web products, from frontend to backend, with a focus on user experience and performance.",
   },
   hero_description: {
-    pt: "Bem-vindo ao meu portfólio, onde apresento meus projetos, habilidades e experiências.",
-    en: "Welcome to my portfolio, where I showcase my projects, skills and experiences.",
+    pt: "Hoje atuo como Full Stack na Globalsys com React, Next.js, TypeScript, C# e .NET. Também desenvolvo sistemas sob medida, com pagamentos online, atendimento pelo WhatsApp e automações com IA.",
+    en: "I currently work as a Full Stack developer at Globalsys with React, Next.js, TypeScript, C# and .NET. I also build custom systems with online payments, WhatsApp support and AI automations.",
+  },
+  hero_cta_contact: { pt: "Fale comigo", en: "Get in touch" },
+  hero_cta_projects: { pt: "Ver projetos", en: "See projects" },
+  hero_location: { pt: "Espírito Santo, Brasil", en: "Espírito Santo, Brazil" },
+  hero_photo_alt: {
+    pt: "Foto de Leonardo Malini Coradini",
+    en: "Photo of Leonardo Malini Coradini",
   },
 
-  // Seção de Experiências
-  experiences_title: {
-    pt: "Experiências",
-    en: "Experiences",
+  // Sobre
+  about_eyebrow: { pt: "Sobre mim", en: "About me" },
+  about_title: {
+    pt: "Do código à solução de negócio",
+    en: "From code to business solutions",
   },
-  technologies_used: {
-    pt: "Tecnologias utilizadas:",
-    en: "Technologies used:",
+  about_p1: {
+    pt: "Comecei automatizando processos com C#, .NET e Selenium na Leaf. Depois migrei para o frontend na Globalsys, e hoje trabalho nas duas pontas: construo interfaces em React e Next.js e as APIs em .NET e GraphQL que dão vida a elas.",
+    en: "I started out automating processes with C#, .NET and Selenium at Leaf. Then I moved to frontend at Globalsys, and today I work on both ends: I build interfaces in React and Next.js and the .NET and GraphQL APIs behind them.",
+  },
+  about_p2: {
+    pt: "Gosto de entender o problema antes de escrever código. Meu objetivo é entregar software que resolve algo de verdade, seja um marketplace ou um sistema que cobra, atende e responde clientes sozinho.",
+    en: "I like to understand the problem before writing code. My goal is to ship software that actually solves something, whether it's a marketplace or a system that bills, serves and answers customers on its own.",
+  },
+  stat_years: { pt: "anos de experiência", en: "years of experience" },
+  stat_projects: { pt: "projetos em destaque", en: "featured projects" },
+  stat_companies: { pt: "empresas de tecnologia", en: "tech companies" },
+
+  service_web_title: { pt: "Aplicações web", en: "Web applications" },
+  service_web_desc: {
+    pt: "Interfaces rápidas, acessíveis e responsivas com React, Next.js e Tailwind.",
+    en: "Fast, accessible and responsive interfaces with React, Next.js and Tailwind.",
+  },
+  service_api_title: { pt: "APIs e backend", en: "APIs and backend" },
+  service_api_desc: {
+    pt: "Serviços em C#, .NET, Node.js e GraphQL, com código organizado e fácil de manter.",
+    en: "Services in C#, .NET, Node.js and GraphQL, with organized, maintainable code.",
+  },
+  service_auto_title: {
+    pt: "Integrações e automações",
+    en: "Integrations and automation",
+  },
+  service_auto_desc: {
+    pt: "Pagamentos, WhatsApp, atendimento com IA e RPA para tirar trabalho manual do caminho.",
+    en: "Payments, WhatsApp, AI support and RPA to take manual work off your plate.",
   },
 
-  // Globalsys
-  // Globalsys
+  // Experiência
+  experience_eyebrow: { pt: "Trajetória", en: "Career" },
+  experience_title: { pt: "Experiência", en: "Experience" },
+  experience_current: { pt: "Atual", en: "Current" },
+
   globalsys_description: {
-    pt: "A Globalsys é uma empresa brasileira de TI, fundada em 2008 em Vila Velha, ES, focada em transformação digital, administração de bancos de dados e soluções personalizadas como sistemas web e mobile, atendendo diversos setores com tecnologia inovadora.",
-    en: "Globalsys is a Brazilian IT company, founded in 2008 in Vila Velha, ES, focused on digital transformation, database administration and customized solutions such as web and mobile systems, serving various sectors with innovative technology.",
+    pt: "Empresa de TI de Vila Velha (ES), fundada em 2008, focada em transformação digital e soluções web e mobile sob medida.",
+    en: "IT company from Vila Velha (ES), Brazil, founded in 2008, focused on digital transformation and custom web and mobile solutions.",
   },
-
   globalsys_position: {
     pt: "Desenvolvedor Full Stack",
     en: "Full Stack Developer",
   },
-  globalsys_period: {
-    pt: "Set 2025 - Atual",
-    en: "Sep 2025 - Present",
-  },
+  globalsys_period: { pt: "Set 2025 – Atual", en: "Sep 2025 – Present" },
   globalsys_responsibility_1: {
-    pt: "Contribuí na construção de um marketplace completo, atuando tanto no frontend quanto no backend, implementando funcionalidades voltadas à experiência do usuário e ao fluxo de compras.",
-    en: "Contributed to building a complete marketplace, working on both frontend and backend, implementing features focused on user experience and purchase flow.",
+    pt: "Construção de um marketplace completo, no frontend e no backend, com foco na experiência do usuário e no fluxo de compra.",
+    en: "Building a complete marketplace across frontend and backend, focused on user experience and the purchase flow.",
   },
   globalsys_responsibility_2: {
-    pt: "Desenvolvi e mantive APIs e serviços no backend utilizando C# e .NET, seguindo boas práticas de arquitetura e organização de código.",
-    en: "Developed and maintained backend APIs and services using C# and .NET, following architecture and code organization best practices.",
+    pt: "Desenvolvimento e manutenção de APIs e serviços em C# e .NET, seguindo boas práticas de arquitetura.",
+    en: "Developing and maintaining APIs and services in C# and .NET, following architecture best practices.",
   },
   globalsys_responsibility_3: {
-    pt: "Participei da integração e consumo de APIs GraphQL para gerenciar produtos, pedidos e pagamentos no marketplace.",
-    en: "Participated in integrating and consuming GraphQL APIs to manage products, orders, and payments in the marketplace.",
+    pt: "Integração com APIs GraphQL para produtos, pedidos e pagamentos.",
+    en: "Integrating GraphQL APIs for products, orders and payments.",
   },
   globalsys_responsibility_4: {
-    pt: "Colaborei na migração de módulos para TypeScript, garantindo maior escalabilidade e segurança de tipagem no desenvolvimento do marketplace.",
-    en: "Collaborated in migrating modules to TypeScript, ensuring greater scalability and type safety in marketplace development.",
+    pt: "Migração de módulos para TypeScript, ganhando escalabilidade e segurança de tipos.",
+    en: "Migrating modules to TypeScript for better scalability and type safety.",
   },
   globalsys_responsibility_5: {
-    pt: "Atuei na melhoria de performance e otimização da aplicação, tanto no frontend quanto no backend, aplicando boas práticas de carregamento, renderização e organização de código.",
-    en: "Worked on improving performance and optimization of the application, on both frontend and backend, applying best practices in loading, rendering, and code organization.",
+    pt: "Otimização de performance de carregamento e renderização no front e no back.",
+    en: "Optimizing loading and rendering performance on both front and back end.",
   },
 
-  globalsys_position_2: {
-    pt: "Estagiário FrontEnd",
-    en: "Frontend Intern",
-  },
-  globalsys_period_2: {
-    pt: "Jun 2024 - Ago 2025",
-    en: "Jun 2024 - Ago 2025",
-  },
+  globalsys_position_2: { pt: "Estagiário Frontend", en: "Frontend Intern" },
+  globalsys_period_2: { pt: "Jun 2024 – Ago 2025", en: "Jun 2024 – Aug 2025" },
   globalsys_responsibility2_1: {
-    pt: "Auxiliei no desenvolvimento de novas funcionalidades e correção de bugs, contribuindo para a melhoria contínua e estabilidade do software.",
-    en: "Assisted in developing new features and fixing bugs, contributing to continuous improvement and software stability.",
+    pt: "Desenvolvimento de funcionalidades e correção de bugs, contribuindo para a estabilidade da plataforma.",
+    en: "Built features and fixed bugs, contributing to platform stability.",
   },
   globalsys_responsibility2_2: {
-    pt: "Ajudei a manter a performance do frontend, garantindo uma experiência de usuário otimizada.",
-    en: "Helped maintain frontend performance, ensuring an optimized user experience.",
+    pt: "Criação de protótipos e componentes interativos com React, TypeScript e Next.js.",
+    en: "Created prototypes and interactive components with React, TypeScript and Next.js.",
   },
   globalsys_responsibility2_3: {
-    pt: "Participei de reuniões de produto para discutir e idealizar melhorias, apoiando o crescimento estratégico da plataforma.",
-    en: "Participated in product meetings to discuss and idealize improvements, supporting the strategic growth of the platform.",
-  },
-  globalsys_responsibility2_4: {
-    pt: "Colaborei com equipes multifuncionais para alinhar os esforços de desenvolvimento aos objetivos do negócio e às necessidades dos usuários.",
-    en: "Collaborated with cross-functional teams to align development efforts with business objectives and user needs.",
-  },
-  globalsys_responsibility2_5: {
-    pt: "Trabalhei na criação de protótipos e implementação de componentes interativos utilizando React, TypeScript e Next.js.",
-    en: "Worked on creating prototypes and implementing interactive components using React, TypeScript and Next.js.",
+    pt: "Participação em reuniões de produto e alinhamento com times multifuncionais.",
+    en: "Took part in product meetings and worked with cross-functional teams.",
   },
 
-  // Leaf
   leaf_description: {
-    pt: "A Leaf é uma empresa de tecnologia que atua na automação de processos e no desenvolvimento de soluções personalizadas. Com sede em Vitória, ES, oferece serviços como RPA, BPA e terceirização de operações, atendendo diferentes setores com foco em otimização e inovação.",
-    en: "Leaf is a technology company that works in process automation and development of customized solutions. Headquartered in Vitória, ES, it offers services such as RPA, BPA and operations outsourcing, serving different sectors with a focus on optimization and innovation.",
+    pt: "Empresa de Vitória (ES) especializada em automação de processos (RPA e BPA) e soluções personalizadas.",
+    en: "Company from Vitória (ES), Brazil, specialized in process automation (RPA and BPA) and custom solutions.",
   },
   leaf_position: {
     pt: "Estagiário de Desenvolvimento",
     en: "Development Intern",
   },
-  leaf_period: {
-    pt: "Mai 2023 - Jun 2024",
-    en: "May 2023 - Jun 2024",
-  },
+  leaf_period: { pt: "Mai 2023 – Jun 2024", en: "May 2023 – Jun 2024" },
   leaf_responsibility_1: {
-    pt: "Auxiliei no desenvolvimento de novas funcionalidades e correção de bugs em um software de gestão interna, utilizando .NET, C# e Windows Forms.",
-    en: "Assisted in developing new features and fixing bugs in internal management software, using .NET, C# and Windows Forms.",
+    pt: "Novas funcionalidades e correções em um sistema de gestão interna com .NET, C# e Windows Forms.",
+    en: "New features and fixes in an internal management system with .NET, C# and Windows Forms.",
   },
   leaf_responsibility_2: {
-    pt: "Contribuí para a manutenção e aprimoramento da aplicação, garantindo sua estabilidade e usabilidade.",
-    en: "Contributed to the maintenance and improvement of the application, ensuring its stability and usability.",
+    pt: "Desenvolvimento e manutenção de automações (RPA) com Selenium, otimizando fluxos internos.",
+    en: "Built and maintained process automations (RPA) with Selenium, streamlining internal workflows.",
   },
   leaf_responsibility_3: {
-    pt: "Desenvolvi e gerenciei automações de processos (RPA) com Selenium, otimizando fluxos internos da empresa.",
-    en: "Developed and managed process automations (RPA) with Selenium, optimizing internal company workflows.",
-  },
-  leaf_responsibility_4: {
-    pt: "Participei de reuniões para discutir melhorias no sistema e alinhar o desenvolvimento às necessidades do negócio.",
-    en: "Participated in meetings to discuss system improvements and align development with business needs.",
-  },
-  leaf_responsibility_5: {
-    pt: "Colaborei com a equipe para implementar soluções eficientes, facilitando a operação dos usuários internos.",
-    en: "Collaborated with the team to implement efficient solutions, facilitating the operation of internal users.",
-  },
-  tech_used: {
-    pt: "Tecnologias utilizadas:",
-    en: "Technologies used:",
-  },
-  tech_working: {
-    pt: "Tecnologias com que trabalho",
-    en: "Technologies I work with",
+    pt: "Levantamento de melhorias junto ao time e aos usuários internos.",
+    en: "Gathered improvements together with the team and internal users.",
   },
 
-  // Seção de Projetos
-  projects_title: {
-    pt: "Projetos",
-    en: "Projects",
+  // Projetos
+  projects_eyebrow: { pt: "Portfólio", en: "Portfolio" },
+  projects_title: { pt: "Projetos", en: "Projects" },
+  projects_subtitle: {
+    pt: "Uma seleção do que construí, de sistemas para clientes a estudos de boas práticas.",
+    en: "A selection of what I've built, from client systems to best-practice studies.",
+  },
+  project_featured: { pt: "Projeto em destaque", en: "Featured project" },
+  project_live: { pt: "Ver site", en: "Live site" },
+  project_code: { pt: "Código", en: "Code" },
+  project_screenshot_alt: {
+    pt: "Captura de tela do projeto",
+    en: "Screenshot of the project",
   },
 
-  // NLW Connect
-  nlw_connect_title: {
-    pt: "NLW Connect",
-    en: "NLW Connect",
+  advtool_title: { pt: "AdvTool", en: "AdvTool" },
+  advtool_description: {
+    pt: "Sistema que centraliza a operação do cliente: cobranças integradas à InfinitePay, atendimento pelo WhatsApp e um assistente com IA que responde clientes automaticamente.",
+    en: "A system that centralizes the client's operation: billing integrated with InfinitePay, WhatsApp support and an AI assistant that answers customers automatically.",
   },
-  nlw_connect_description: {
-    pt: "O projeto é um site responsivo de inscrição e indicação para eventos. Esse é um projeto do evento NLW Connect, um dos conteúdos disponíveis para alunos da Rocketseat.",
-    en: "The project is a responsive website for event registration and referrals. This is a project from the NLW Connect event, one of the contents available to Rocketseat students.",
+  advtool_feature_1: {
+    pt: "Cobranças e pagamentos via InfinitePay",
+    en: "Billing and payments through InfinitePay",
   },
+  advtool_feature_2: {
+    pt: "Atendimento integrado ao WhatsApp",
+    en: "Customer support integrated with WhatsApp",
+  },
+  advtool_feature_3: {
+    pt: "Atendimento automatizado com IA",
+    en: "AI-powered automated support",
+  },
+  advtool_mock_paid: { pt: "Pagamento confirmado", en: "Payment confirmed" },
+  advtool_mock_msg: {
+    pt: "Olá! Recebi seu pagamento, obrigado.",
+    en: "Hi! I got your payment, thank you.",
+  },
+  advtool_mock_ai: { pt: "Resposta da IA", en: "AI reply" },
 
-  // Sistema de Cadastro de Contatos
+  manzoli_services_title: { pt: "Manzoli Services", en: "Manzoli Services" },
+  manzoli_services_description: {
+    pt: "Site institucional para uma empresa de limpeza residencial, com apresentação dos serviços e contato direto com clientes. Responsivo e otimizado.",
+    en: "Website for a residential cleaning company, showcasing its services with direct customer contact. Responsive and optimized.",
+  },
+  tdd_todo_title: { pt: "ToDo List com TDD", en: "TDD ToDo List" },
+  tdd_todo_description: {
+    pt: "Gerenciador de tarefas construído com TDD, usando Vitest e React Testing Library para guiar cada funcionalidade.",
+    en: "Task manager built test-first, using Vitest and React Testing Library to drive every feature.",
+  },
   contact_system_title: {
     pt: "Sistema de Cadastro de Contatos",
     en: "Contact Management System",
   },
   contact_system_description: {
-    pt: "Um sistema web para gerenciamento de contatos, desenvolvido com foco em segurança e eficiência. Conta com criptografia para armazenamento de senhas e um mecanismo de recuperação via e-mail. A aplicação utiliza ASP.NET MVC para estruturação e SQL Server para armazenamento de dados, garantindo escalabilidade e alto desempenho.",
-    en: "A web system for contact management, developed with a focus on security and efficiency. Features password encryption and email recovery mechanism. The application uses ASP.NET MVC for structure and SQL Server for data storage, ensuring scalability and high performance.",
+    pt: "Sistema web em ASP.NET MVC e SQL Server, com senhas criptografadas e recuperação de acesso por e-mail.",
+    en: "Web system in ASP.NET MVC and SQL Server, with encrypted passwords and email-based account recovery.",
   },
-
-  // Portfólio Pessoal
-  personal_portfolio_title: {
-    pt: "Portfólio Pessoal",
-    en: "Personal Portfolio",
+  nlw_connect_title: { pt: "NLW Connect", en: "NLW Connect" },
+  nlw_connect_description: {
+    pt: "Página responsiva de inscrição e indicação para eventos, criada no NLW Connect da Rocketseat.",
+    en: "Responsive event registration and referral page, built during Rocketseat's NLW Connect.",
   },
+  personal_portfolio_title: { pt: "Este portfólio", en: "This portfolio" },
   personal_portfolio_description: {
-    pt: "Meu portfólio pessoal, onde apresento meus projetos, habilidades e experiências.",
-    en: "My personal portfolio, where I showcase my projects, skills and experiences.",
+    pt: "Site bilíngue com tema claro e escuro, feito com Next.js, TypeScript, Tailwind e Framer Motion.",
+    en: "Bilingual site with light and dark themes, built with Next.js, TypeScript, Tailwind and Framer Motion.",
   },
 
-  // Manzoli Services
-  manzoli_services_title: {
-    pt: "Manzoli Services",
-    en: "Manzoli Services",
+  // Tecnologias
+  tech_eyebrow: { pt: "Ferramentas", en: "Toolbox" },
+  tech_title: { pt: "Tecnologias com que trabalho", en: "Technologies I work with" },
+  tech_frontend: { pt: "Frontend", en: "Frontend" },
+  tech_backend: { pt: "Backend e dados", en: "Backend and data" },
+  tech_tools: { pt: "Ferramentas e práticas", en: "Tools and practices" },
+
+  // Contato
+  contact_eyebrow: { pt: "Contato", en: "Contact" },
+  contact_title: { pt: "Vamos construir algo juntos?", en: "Let's build something together?" },
+  contact_subtitle: {
+    pt: "Tem um projeto, uma vaga ou só quer trocar uma ideia? Me mande uma mensagem.",
+    en: "Have a project, a job opening or just want to chat? Send me a message.",
   },
-  manzoli_services_description: {
-    pt: "Site institucional desenvolvido para a empresa Manzoli Services, especializada em limpeza residencial. O projeto apresenta os serviços oferecidos, diferenciais da empresa e permite fácil contato com os clientes. Totalmente responsivo e otimizado para performance.",
-    en: "Institutional website developed for Manzoli Services, a company specialized in residential cleaning. The project presents the services offered, company differentials and allows easy contact with customers. Fully responsive and performance optimized.",
+  contact_email: { pt: "E-mail", en: "Email" },
+  contact_whatsapp: { pt: "WhatsApp", en: "WhatsApp" },
+  contact_linkedin: { pt: "LinkedIn", en: "LinkedIn" },
+  contact_github: { pt: "GitHub", en: "GitHub" },
+  contact_copy: { pt: "Copiar e-mail", en: "Copy email" },
+  contact_copied: { pt: "Copiado!", en: "Copied!" },
+  form_title: { pt: "Envie uma mensagem", en: "Send a message" },
+  form_name: { pt: "Seu nome", en: "Your name" },
+  form_name_ph: { pt: "Como posso te chamar?", en: "What should I call you?" },
+  form_subject: { pt: "Assunto", en: "Subject" },
+  form_subject_ph: {
+    pt: "Ex.: Orçamento para um sistema",
+    en: "e.g. Quote for a new system",
+  },
+  form_message: { pt: "Mensagem", en: "Message" },
+  form_message_ph: {
+    pt: "Conte um pouco sobre o que você precisa",
+    en: "Tell me a bit about what you need",
+  },
+  form_send_email: { pt: "Enviar por e-mail", en: "Send by email" },
+  form_send_whatsapp: { pt: "Enviar pelo WhatsApp", en: "Send on WhatsApp" },
+  form_hint: {
+    pt: "A mensagem abre pronta no seu app de e-mail ou no WhatsApp.",
+    en: "Your message opens ready to send in your email app or WhatsApp.",
+  },
+  form_error: {
+    pt: "Preencha seu nome e a mensagem.",
+    en: "Please fill in your name and message.",
+  },
+  form_greeting: { pt: "Olá, Leonardo! Aqui é", en: "Hi Leonardo! This is" },
+  form_default_subject: {
+    pt: "Contato pelo portfólio",
+    en: "Contact from your portfolio",
   },
 
-  // TDD ToDo List
-  tdd_todo_title: {
-    pt: "ToDo List com TDD",
-    en: "TpDo List with TDD",
+  // Rodapé
+  footer_tagline: {
+    pt: "Desenvolvedor Full Stack no Espírito Santo, Brasil.",
+    en: "Full Stack Developer in Espírito Santo, Brazil.",
   },
-  tdd_todo_description: {
-    pt: "Uma aplicação web para gerenciamento de tarefas, desenvolvida com foco em qualidade de código e boas práticas de testes automatizados. Utiliza a abordagem TDD (Test-Driven Development) para guiar a implementação de funcionalidades, garantindo robustez desde as fases iniciais do desenvolvimento. A aplicação foi construída com React e TypeScript, utilizando Jest e React Testing Library para testes unitários, promovendo alta confiabilidade e fácil manutenção.",
-    en: "A web application for task management, developed with a strong focus on code quality and best practices in automated testing. It follows the Test-Driven Development (TDD) approach to guide feature implementation, ensuring robustness from the early stages of development. The application is built with React and TypeScript, using Jest and React Testing Library for unit testing, promoting high reliability and maintainability.",
-  },
+  footer_back_top: { pt: "Voltar ao topo", en: "Back to top" },
+  footer_rights: { pt: "Feito com Next.js e Tailwind.", en: "Built with Next.js and Tailwind." },
 };
