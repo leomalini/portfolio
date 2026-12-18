@@ -217,12 +217,12 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Desenvolvedor Full Stack com mais de três anos criando produtos web que estão no ar e são usados todos os dias. Atuo no ciclo completo: interfaces em React e Next.js, APIs em C# e .NET, integrações com GraphQL, pagamentos e IA.",
-    en: "Full Stack developer with more than three years building web products that are live and used every day. I work across the whole cycle: interfaces in React and Next.js, APIs in C# and .NET, and integrations with GraphQL, payments and AI.",
+    pt: "Sou o Leonardo, desenvolvedor Full Stack do Espírito Santo. Na prática, isso quer dizer que eu cuido de um sistema por inteiro: da tela que as pessoas usam até o servidor e o banco de dados que fazem tudo funcionar por trás.",
+    en: "I'm Leonardo, a Full Stack developer from Espírito Santo, Brazil. In practice, that means I take care of a system as a whole: from the screens people use to the servers and databases that make everything work behind the scenes.",
   },
   about_p2: {
-    pt: "Já entreguei de marketplace e plataforma de venda de veículos a um sistema próprio para escritórios de advocacia com atendimento por IA. Meu foco é transformar problemas reais em software rápido, confiável e fácil de usar.",
-    en: "I've shipped everything from a marketplace and a vehicle sales platform to my own system for law firms with AI-powered support. My focus is turning real problems into software that is fast, reliable and easy to use.",
+    pt: "Em mais de três anos, trabalhei em produtos reais e usados todos os dias, como um marketplace e uma plataforma de venda de veículos. No frontend, uso React, Next.js e TypeScript para criar interfaces rápidas e fáceis de usar. No backend, desenvolvo APIs em C# e .NET e faço integrações com GraphQL, meios de pagamento e inteligência artificial.",
+    en: "Over more than three years I've worked on real products used every day, like a marketplace and a vehicle sales platform. On the frontend I use React, Next.js and TypeScript to build fast, easy-to-use interfaces. On the backend I build APIs in C# and .NET and integrate GraphQL, payment providers and artificial intelligence.",
   },
   stat_years: { pt: "anos de experiência", en: "years of experience" },
   stat_products: { pt: "produtos em produção", en: "products in production" },
@@ -401,4 +401,12 @@ export const translations: Translations = {
   widget_form: { pt: "Enviar uma mensagem", en: "Send a message" },
   widget_open: { pt: "Abrir contato", en: "Open contact" },
   widget_close: { pt: "Fechar contato", en: "Close contact" },
+  about_p3: {
+    pt: "Comecei automatizando tarefas repetitivas com robôs (RPA), e isso moldou meu jeito de trabalhar: primeiro entender o problema, depois escolher a tecnologia. Foi assim que nasceu o AdvTool, um sistema que acompanha processos e atende os clientes de escritórios de advocacia pelo WhatsApp, com ajuda de IA.",
+    en: "I started out automating repetitive tasks with bots (RPA), and that shaped the way I work: understand the problem first, then pick the technology. That is how AdvTool was born, a system that tracks cases and answers law firm clients on WhatsApp with the help of AI.",
+  },
+  about_p4: {
+    pt: "Gosto de aprender, de trocar ideias com o time e de ver o que eu construo fazendo diferença no dia a dia de quem usa.",
+    en: "I enjoy learning, exchanging ideas with the team and seeing what I build make a difference in the daily lives of the people who use it.",
+  },
 };
