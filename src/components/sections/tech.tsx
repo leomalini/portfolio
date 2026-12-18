@@ -66,7 +66,7 @@ export const Technologies = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="tech" className="py-20 md:py-28 bg-muted/40 border-y">
+    <section id="tech" className="py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow={t("tech_eyebrow")} title={t("tech_title")} />
 

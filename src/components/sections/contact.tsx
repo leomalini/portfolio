@@ -92,7 +92,7 @@ export const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="relative py-20 md:py-28 overflow-hidden">
+    <section id="contact" className="relative py-20 md:py-28 overflow-hidden bg-muted/40 border-t">
       <div
         aria-hidden
         className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[720px] -translate-x-1/2 translate-y-1/2 rounded-full bg-primary/15 blur-3xl"
