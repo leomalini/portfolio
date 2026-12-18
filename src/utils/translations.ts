@@ -218,16 +218,16 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Sou desenvolvedor Full Stack no Espírito Santo. Trabalho com React, Next.js e TypeScript no frontend e com C#, .NET e GraphQL no backend.",
-    en: "I'm a Full Stack developer based in Espírito Santo, Brazil. I work with React, Next.js and TypeScript on the frontend and C#, .NET and GraphQL on the backend.",
+    pt: "Sou desenvolvedor Full Stack, com mais de três anos de experiência construindo software que roda em produção. Trabalho com React, Next.js e TypeScript no frontend e com C#, .NET e GraphQL no backend, cuidando da aplicação de ponta a ponta, da interface às APIs.",
+    en: "I'm a Full Stack developer with more than three years of experience building software that runs in production. I work with React, Next.js and TypeScript on the frontend and C#, .NET and GraphQL on the backend, owning applications end to end, from the interface to the APIs.",
   },
   about_p2: {
-    pt: "Comecei em 2023 na Leaf, automatizando processos com Selenium e .NET. Na Globalsys, passei de estagiário de frontend a Full Stack e hoje atuo em produtos como a Águia Branca Seminovos e o Braveo Marketplace.",
-    en: "I started in 2023 at Leaf, automating processes with Selenium and .NET. At Globalsys I grew from frontend intern to Full Stack, and today I work on products like Águia Branca Seminovos and Braveo Marketplace.",
+    pt: "Comecei em 2023 na Leaf, empresa de automação de processos em Vitória. Lá desenvolvi robôs de RPA com Selenium e evoluí um sistema de gestão interna em .NET e Windows Forms, e aprendi cedo a enxergar onde a tecnologia realmente economiza tempo.",
+    en: "I started in 2023 at Leaf, a process automation company in Vitória. There I built RPA bots with Selenium and evolved an internal management system in .NET and Windows Forms, learning early on where technology really saves time.",
   },
   about_p3: {
-    pt: "Também crio meus próprios produtos, como o AdvTool, e projetos sob medida: automações com IA, sites, CRMs e sistemas web.",
-    en: "I also build my own products, like AdvTool, and custom projects: AI automations, websites, CRMs and web systems.",
+    pt: "Em 2024 entrei na Globalsys como estagiário de frontend, criando componentes e protótipos em React e Next.js. Em 2025 assumi como Full Stack e hoje atuo em produtos como a Águia Branca Seminovos e o Braveo Marketplace: desenvolvo APIs em C# e .NET, integro serviços GraphQL de produtos, pedidos e pagamentos, participei da migração de módulos para TypeScript e trabalho na performance das aplicações.",
+    en: "In 2024 I joined Globalsys as a frontend intern, building components and prototypes in React and Next.js. In 2025 I became a Full Stack developer, and today I work on products like Águia Branca Seminovos and Braveo Marketplace: I build APIs in C# and .NET, integrate GraphQL services for products, orders and payments, took part in migrating modules to TypeScript and work on application performance.",
   },
   stat_years: { pt: "anos de experiência", en: "years of experience" },
   stat_products: { pt: "produtos em produção", en: "products in production" },
@@ -404,5 +404,13 @@ export const translations: Translations = {
   advtool_feature_4: {
     pt: "Atendimento no WhatsApp com IA",
     en: "AI-powered WhatsApp support",
+  },
+  about_p4: {
+    pt: "Nos meus projetos próprios, desenvolvi o AdvTool, um sistema para escritórios de advocacia com acompanhamento processual, cobranças e atendimento com IA no WhatsApp, além de sites e sistemas sob medida, como o da Manzoli Services.",
+    en: "In my own projects I built AdvTool, a system for law firms with case tracking, billing and AI support on WhatsApp, as well as custom websites and systems such as the one for Manzoli Services.",
+  },
+  about_p5: {
+    pt: "Gosto de trabalhar perto de produto e negócio: entender o problema, propor a solução e entregar algo que as pessoas usem de verdade no dia a dia.",
+    en: "I like working close to product and business: understanding the problem, proposing the solution and shipping something people actually use every day.",
   },
 };
