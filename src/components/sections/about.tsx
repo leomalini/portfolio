@@ -95,9 +95,11 @@ export const About = () => {
                     aria-hidden
                     className={cn(
                       "absolute -left-[6px] top-1 size-3 rounded-full",
-                      i === journey.length - 1
+                      i === 2
                         ? "bg-emerald-500 ring-4 ring-emerald-500/20"
-                        : "bg-primary"
+                        : i === 3
+                          ? "bg-violet-500"
+                          : "bg-primary"
                     )}
                   />
                   <span className="font-mono text-xs text-primary">{step.year}</span>

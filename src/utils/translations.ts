@@ -244,15 +244,21 @@ export const translations: Translations = {
     pt: "Globalsys: estágio de frontend com React e Next.js",
     en: "Globalsys: frontend internship with React and Next.js",
   },
-  journey_3_year: { pt: "2025", en: "2025" },
+  journey_3_year: {
+    pt: "2025 – hoje",
+    en: "2025 – today",
+  },
   journey_3: {
     pt: "Full Stack na Globalsys, em marketplace e seminovos",
     en: "Full Stack at Globalsys, on marketplace and used-car products",
   },
-  journey_4_year: { pt: "Hoje", en: "Today" },
+  journey_4_year: {
+    pt: "Projeto próprio",
+    en: "Side project",
+  },
   journey_4: {
-    pt: "Criação do AdvTool, sistema para escritórios de advocacia",
-    en: "Building AdvTool, a system for law firms",
+    pt: "AdvTool, sistema para escritórios de advocacia, desenvolvido junto com o trabalho na Globalsys",
+    en: "AdvTool, a system for law firms, built alongside my work at Globalsys",
   },
 
   audience_client_cta: { pt: "Pedir um orçamento", en: "Request a quote" },
