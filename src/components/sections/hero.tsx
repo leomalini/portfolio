@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Bot, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/icons/github-icon";
@@ -140,10 +140,6 @@ export const Hero = () => {
           <div aria-hidden className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/30 via-violet-500/20 to-transparent blur-2xl" />
           <div className="relative">
             <OutcomesCard />
-          </div>
-          <div className="absolute -left-5 -bottom-5 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex items-center gap-2">
-            <Bot className="size-4 text-primary" />
-            {t("hero_word_1")}
           </div>
         </motion.div>
       </div>

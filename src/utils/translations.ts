@@ -339,8 +339,8 @@ export const translations: Translations = {
     en: "How I work",
   },
   value_1_title: {
-    pt: "Entender antes de codar",
-    en: "Understand before coding",
+    pt: "Entender antes de começar",
+    en: "Understand before building",
   },
   value_1: {
     pt: "Começo pelo problema e pelo objetivo do negócio.",
@@ -359,8 +359,8 @@ export const translations: Translations = {
     en: "Code that lasts",
   },
   value_3: {
-    pt: "Tipado, organizado e fácil de manter.",
-    en: "Typed, organized and easy to maintain.",
+    pt: "Organizado e fácil de manter e evoluir.",
+    en: "Organized and easy to maintain and grow.",
   },
   value_4_title: {
     pt: "Performance e UX",
