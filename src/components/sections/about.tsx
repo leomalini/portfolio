@@ -64,7 +64,6 @@ export const About = () => {
               <p>{t("about_p1")}</p>
               <p>{t("about_p2")}</p>
               <p>{t("about_p3")}</p>
-              <p>{t("about_p4")}</p>
             </Reveal>
 
             <Reveal delay={0.1} className="mt-8 grid grid-cols-3 gap-3">

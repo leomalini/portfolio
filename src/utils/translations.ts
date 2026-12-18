@@ -217,12 +217,12 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Sou o Leonardo, desenvolvedor Full Stack do Espírito Santo. Na prática, isso quer dizer que eu cuido de um sistema por inteiro: da tela que as pessoas usam até o servidor e o banco de dados que fazem tudo funcionar por trás.",
-    en: "I'm Leonardo, a Full Stack developer from Espírito Santo, Brazil. In practice, that means I take care of a system as a whole: from the screens people use to the servers and databases that make everything work behind the scenes.",
+    pt: "Desenvolvedor Full Stack com mais de três anos de atuação em produtos em produção, do frontend à camada de dados. Minha base técnica combina React, Next.js e TypeScript na construção de interfaces performáticas e acessíveis com C# e .NET no desenvolvimento de APIs e serviços, integrados via GraphQL, REST e webhooks.",
+    en: "Full Stack developer with more than three years of experience on production products, from the frontend to the data layer. My technical foundation combines React, Next.js and TypeScript for performant, accessible interfaces with C# and .NET for APIs and services, integrated through GraphQL, REST and webhooks.",
   },
   about_p2: {
-    pt: "Em mais de três anos, trabalhei em produtos reais e usados todos os dias, como um marketplace e uma plataforma de venda de veículos. No frontend, uso React, Next.js e TypeScript para criar interfaces rápidas e fáceis de usar. No backend, desenvolvo APIs em C# e .NET e faço integrações com GraphQL, meios de pagamento e inteligência artificial.",
-    en: "Over more than three years I've worked on real products used every day, like a marketplace and a vehicle sales platform. On the frontend I use React, Next.js and TypeScript to build fast, easy-to-use interfaces. On the backend I build APIs in C# and .NET and integrate GraphQL, payment providers and artificial intelligence.",
+    pt: "Atuo em plataformas de marketplace e vendas com fluxos críticos de catálogo, pedidos e pagamentos. Nesse contexto, trabalho com arquitetura de componentes, tipagem estática, otimização de renderização e carregamento e evolução incremental de código existente, incluindo migrações de módulos para TypeScript.",
+    en: "I work on marketplace and sales platforms with critical catalog, order and payment flows. In that context I deal with component architecture, static typing, rendering and loading optimization, and incremental evolution of existing code, including migrating modules to TypeScript.",
   },
   stat_years: { pt: "anos de experiência", en: "years of experience" },
   stat_products: { pt: "produtos em produção", en: "products in production" },
@@ -402,11 +402,7 @@ export const translations: Translations = {
   widget_open: { pt: "Abrir contato", en: "Open contact" },
   widget_close: { pt: "Fechar contato", en: "Close contact" },
   about_p3: {
-    pt: "Comecei automatizando tarefas repetitivas com robôs (RPA), e isso moldou meu jeito de trabalhar: primeiro entender o problema, depois escolher a tecnologia. Foi assim que nasceu o AdvTool, um sistema que acompanha processos e atende os clientes de escritórios de advocacia pelo WhatsApp, com ajuda de IA.",
-    en: "I started out automating repetitive tasks with bots (RPA), and that shaped the way I work: understand the problem first, then pick the technology. That is how AdvTool was born, a system that tracks cases and answers law firm clients on WhatsApp with the help of AI.",
-  },
-  about_p4: {
-    pt: "Gosto de aprender, de trocar ideias com o time e de ver o que eu construo fazendo diferença no dia a dia de quem usa.",
-    en: "I enjoy learning, exchanging ideas with the team and seeing what I build make a difference in the daily lives of the people who use it.",
+    pt: "Minha trajetória começou em automação de processos com RPA e Selenium, o que consolidou uma abordagem orientada ao problema de negócio. Hoje aplico essa visão em integrações com LLMs e meios de pagamento, como no AdvTool, sistema de gestão jurídica com acompanhamento processual e atendimento automatizado via WhatsApp.",
+    en: "My career started in process automation with RPA and Selenium, which shaped a business-problem-driven approach. Today I apply that mindset to integrations with LLMs and payment providers, as in AdvTool, a legal management system with case tracking and automated WhatsApp support.",
   },
 };
