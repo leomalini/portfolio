@@ -199,8 +199,8 @@ export const translations: Translations = {
 
   // ===== Conteúdo renovado =====
   hero_badge: {
-    pt: "Desenvolvedor Full Stack na Globalsys",
-    en: "Full Stack Developer at Globalsys",
+    pt: "Desenvolvedor Full Stack",
+    en: "Full Stack Developer",
   },
   hero_build: { pt: "Eu construo", en: "I build" },
   hero_word_1: { pt: "automações com IA", en: "AI automations" },
@@ -208,8 +208,8 @@ export const translations: Translations = {
   hero_word_3: { pt: "CRMs sob medida", en: "custom CRMs" },
   hero_word_4: { pt: "sistemas web completos", en: "complete web systems" },
   hero_headline: {
-    pt: "Desenvolvedor Full Stack com React, Next.js, TypeScript, C# e .NET. Atualmente na Globalsys, construindo produtos do front ao back.",
-    en: "Full Stack Developer working with React, Next.js, TypeScript, C# and .NET. Currently at Globalsys, building products from front to back end.",
+    pt: "Desenvolvedor Full Stack com React, Next.js, TypeScript, C# e .NET. Construo produtos do front ao back, com foco em experiência do usuário e performance.",
+    en: "Full Stack Developer working with React, Next.js, TypeScript, C# and .NET. I build products from front to back end, focused on user experience and performance.",
   },
   hero_cta_services: { pt: "Ver serviços", en: "See services" },
 
