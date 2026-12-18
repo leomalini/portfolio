@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/ui/navbar";
 import Footer from "@/components/footer";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -19,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Leonardo Malini Coradini, desenvolvedor Full Stack (React, Next.js, TypeScript, C# e .NET). Veja projetos, experiência e entre em contato.";
+  "Leonardo Malini Coradini, desenvolvedor Full Stack (React, Next.js, TypeScript, C# e .NET). Automação com IA, sites, CRMs e sistemas sob medida. Veja projetos, experiência e entre em contato.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -38,6 +39,10 @@ export const metadata: Metadata = {
     "C#",
     ".NET",
     "Portfólio",
+    "Automação com IA",
+    "Atendimento com IA no WhatsApp",
+    "Criação de sites",
+    "CRM sob medida",
     "Espírito Santo",
   ],
   authors: [{ name: site.name, url: site.url }],
@@ -83,6 +88,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <ScrollProgress />
             <Header />
             <main id="content">{children}</main>
             <Footer />

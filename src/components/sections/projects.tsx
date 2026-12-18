@@ -1,16 +1,92 @@
 "use client";
-import { Bot, Check, CreditCard, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { Bot, Car, Check, CreditCard, MessageCircle, ShoppingBag } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
+import { SpotlightCard } from "@/components/spotlight-card";
 import { Reveal } from "@/components/reveal";
 import { Tag } from "@/components/tag";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/utils/projects";
+import { cn } from "@/lib/utils";
+
+/** Simula uma conversa de atendimento: pergunta → IA responde → cobrança → pago. */
+const ChatDemo = () => {
+  const { t, language } = useLanguage();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-80px" });
+  const reduce = useReducedMotion();
+  const [step, setStep] = useState(reduce ? 4 : 0);
+
+  useEffect(() => {
+    if (reduce) return setStep(4);
+    if (!inView) return;
+    const id = setInterval(() => setStep((s) => (s >= 5 ? 0 : s + 1)), 1400);
+    return () => clearInterval(id);
+  }, [inView, reduce]);
+
+  const pt = language === "pt";
+  const bubble = "max-w-[85%] rounded-2xl px-3.5 py-2 text-sm shadow-sm";
+
+  return (
+    <div ref={ref} className="relative w-full max-w-sm rounded-3xl border bg-background/95 shadow-2xl backdrop-blur">
+      <div className="flex items-center gap-3 border-b px-4 py-3">
+        <span className="grid size-9 place-items-center rounded-full bg-emerald-500/15">
+          <WhatsappIcon className="size-5 text-emerald-500" />
+        </span>
+        <div className="text-sm">
+          <p className="font-medium">AdvTool</p>
+          <p className="text-xs text-emerald-600 dark:text-emerald-400">online</p>
+        </div>
+      </div>
+      <div className="flex h-[300px] flex-col justify-end gap-2.5 p-4">
+        <AnimatePresence initial={false}>
+          {step >= 0 && (
+            <motion.div key="q" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              className={cn(bubble, "self-end rounded-br-md bg-emerald-500/15")}>
+              {pt ? "Oi! Quero contratar o serviço, como faço?" : "Hi! I'd like to hire the service. How does it work?"}
+            </motion.div>
+          )}
+          {step === 1 && (
+            <motion.div key="typing" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className={cn(bubble, "flex gap-1 self-start rounded-bl-md bg-muted")}>
+              {[0, 1, 2].map((d) => (
+                <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted-foreground" style={{ animationDelay: `${d * 0.15}s` }} />
+              ))}
+            </motion.div>
+          )}
+          {step >= 2 && (
+            <motion.div key="a" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              className={cn(bubble, "self-start rounded-bl-md bg-muted")}>
+              <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-primary">
+                <Bot className="size-3" /> {t("advtool_mock_ai")}
+              </span>
+              {pt ? "Claro! O valor é R$ 350. Posso te enviar o link de pagamento?" : "Sure! It's R$ 350. Shall I send you the payment link?"}
+            </motion.div>
+          )}
+          {step >= 3 && (
+            <motion.div key="link" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              className={cn(bubble, "flex items-center gap-2 self-start rounded-bl-md border bg-card")}>
+              <CreditCard className="size-4 text-primary" />
+              <span className="font-mono text-xs">pay.infinitepay.io/…</span>
+            </motion.div>
+          )}
+          {step >= 4 && (
+            <motion.div key="paid" layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+              className="flex items-center gap-2 self-center rounded-full bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+              <Check className="size-3.5" /> {t("advtool_mock_paid")}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
 
 const FeaturedProject = () => {
   const { t } = useLanguage();
-
   const features = [
     { icon: CreditCard, label: t("advtool_feature_1") },
     { icon: MessageCircle, label: t("advtool_feature_2") },
@@ -26,9 +102,7 @@ const FeaturedProject = () => {
         <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
           {t("advtool_title")}
         </h3>
-        <p className="mt-3 text-muted-foreground text-pretty">
-          {t("advtool_description")}
-        </p>
+        <p className="mt-3 text-muted-foreground text-pretty">{t("advtool_description")}</p>
         <ul className="mt-6 space-y-3">
           {features.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-3 text-sm">
@@ -45,49 +119,62 @@ const FeaturedProject = () => {
           ))}
         </div>
       </div>
-
-      {/* Ilustração do fluxo: pagamento → WhatsApp → IA */}
-      <div
-        aria-hidden
-        className="relative flex min-h-[320px] items-center justify-center overflow-hidden border-t bg-gradient-to-br from-primary/10 via-violet-500/10 to-emerald-500/10 p-6 sm:p-10 lg:border-l lg:border-t-0"
-      >
-        <div className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
-        <div className="relative w-full max-w-sm space-y-4">
-          <div className="flex items-center gap-3 rounded-2xl border bg-background/90 p-4 shadow-lg backdrop-blur">
-            <span className="grid size-10 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
-              <Check className="size-5" />
-            </span>
-            <div className="flex-1">
-              <p className="text-sm font-medium">{t("advtool_mock_paid")}</p>
-              <p className="text-xs text-muted-foreground">InfinitePay</p>
-            </div>
-            <span className="font-mono text-sm font-semibold">R$ 350,00</span>
-          </div>
-
-          <div className="ml-6 rounded-2xl border bg-background/90 p-4 shadow-lg backdrop-blur">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <WhatsappIcon className="size-4 text-emerald-500" />
-              WhatsApp
-            </div>
-            <p className="mt-2 w-fit rounded-xl rounded-tl-sm bg-emerald-500/15 px-3 py-2 text-sm">
-              {t("advtool_mock_msg")}
-            </p>
-          </div>
-
-          <div className="mr-6 rounded-2xl border bg-background/90 p-4 shadow-lg backdrop-blur">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <Bot className="size-4 text-primary" />
-              {t("advtool_mock_ai")}
-            </div>
-            <div className="mt-3 space-y-2">
-              <div className="h-2 w-full rounded-full bg-primary/20" />
-              <div className="h-2 w-4/5 rounded-full bg-primary/15" />
-              <div className="h-2 w-3/5 rounded-full bg-primary/10" />
-            </div>
-          </div>
+      <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden border-t bg-gradient-to-br from-primary/10 via-violet-500/10 to-emerald-500/10 p-6 sm:p-10 lg:border-l lg:border-t-0">
+        <div aria-hidden className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
+        <div aria-hidden className="relative w-full flex justify-center">
+          <ChatDemo />
         </div>
       </div>
     </article>
+  );
+};
+
+const WorkProjects = () => {
+  const { t } = useLanguage();
+  const items = [
+    {
+      key: "aguia",
+      icon: Car,
+      gradient: "from-sky-500/25 via-primary/10 to-transparent",
+      iconColor: "text-sky-500",
+      techs: ["Next.js", "React", "TypeScript", "C#", ".NET"],
+    },
+    {
+      key: "braveo",
+      icon: ShoppingBag,
+      gradient: "from-violet-500/25 via-fuchsia-500/10 to-transparent",
+      iconColor: "text-violet-500",
+      techs: ["React", "TypeScript", "GraphQL", "C#", ".NET"],
+    },
+  ];
+
+  return (
+    <div className="grid gap-5 md:grid-cols-2">
+      {items.map(({ key, icon: Icon, gradient, iconColor, techs }, i) => (
+        <Reveal key={key} delay={i * 0.08}>
+          <SpotlightCard className="h-full">
+            <div className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${gradient}`} aria-hidden />
+            <div className="relative flex h-full flex-col p-6 md:p-7">
+              <div className="flex items-center justify-between">
+                <span className="grid size-12 place-items-center rounded-2xl border bg-background shadow-sm transition-transform duration-300 group-hover/spot:scale-110">
+                  <Icon className={`size-6 ${iconColor}`} />
+                </span>
+                <span className="rounded-full border bg-background/80 px-2.5 py-1 text-xs text-muted-foreground">
+                  Globalsys
+                </span>
+              </div>
+              <h3 className="mt-6 text-xl font-semibold tracking-tight">{t(`${key}_title`)}</h3>
+              <p className="mt-2 text-muted-foreground text-pretty">{t(`${key}_desc`)}</p>
+              <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                {techs.map((tech) => (
+                  <Tag key={tech}>{tech}</Tag>
+                ))}
+              </div>
+            </div>
+          </SpotlightCard>
+        </Reveal>
+      ))}
+    </div>
   );
 };
 
@@ -108,9 +195,17 @@ export const Projects = () => {
           <FeaturedProject />
         </Reveal>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Reveal className="mt-16 mb-6">
+          <h3 className="text-lg font-semibold">{t("projects_work")}</h3>
+        </Reveal>
+        <WorkProjects />
+
+        <Reveal className="mt-16 mb-6">
+          <h3 className="text-lg font-semibold">{t("projects_more")}</h3>
+        </Reveal>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {projects.map((project, i) => (
-            <Reveal key={project.title} delay={(i % 3) * 0.08} className="h-full">
+            <Reveal key={project.title} delay={(i % 4) * 0.08} className="h-full">
               <ProjectCard {...project} />
             </Reveal>
           ))}

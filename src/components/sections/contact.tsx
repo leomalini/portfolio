@@ -1,5 +1,6 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
@@ -10,7 +11,8 @@ import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, type ContactIntent } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 type Channel = "email" | "whatsapp";
 
@@ -18,6 +20,21 @@ export const Contact = () => {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState(false);
+  const [intent, setIntent] = useState<ContactIntent>("project");
+  const [picked, setPicked] = useState<string[]>([]);
+
+  useEffect(() => {
+    const onIntent = (e: Event) => setIntent((e as CustomEvent<ContactIntent>).detail);
+    window.addEventListener("contact-intent", onIntent);
+    return () => window.removeEventListener("contact-intent", onIntent);
+  }, []);
+
+  const serviceOptions = ["ai", "sites", "crm", "pay"].map((k) => ({
+    key: k,
+    label: t(`service_${k}_title`),
+  }));
+  const toggleService = (label: string) =>
+    setPicked((p) => (p.includes(label) ? p.filter((x) => x !== label) : [...p, label]));
 
   const copyEmail = async () => {
     try {
@@ -37,8 +54,10 @@ export const Contact = () => {
     const channel = (submitter?.value as Channel) || "email";
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") || "").trim();
+    const company = String(data.get("company") || "").trim();
     const subject =
-      String(data.get("subject") || "").trim() || t("form_default_subject");
+      String(data.get("subject") || "").trim() ||
+      t(intent === "job" ? "form_subject_job" : "form_subject_project");
     const message = String(data.get("message") || "").trim();
 
     if (!name || !message) {
@@ -47,7 +66,15 @@ export const Contact = () => {
     }
     setError(false);
 
-    const body = `${t("form_greeting")} ${name}.\n\n${message}`;
+    const body = [
+      `${t("form_greeting")} ${name}${company ? ` (${company})` : ""}.`,
+      intent === "project" && picked.length
+        ? `${t("form_services_label")}: ${picked.join(", ")}`
+        : "",
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
 
     if (channel === "whatsapp") {
       window.open(
@@ -160,6 +187,68 @@ export const Contact = () => {
             >
               <h3 className="text-lg font-semibold">{t("form_title")}</h3>
               <div className="mt-6 grid gap-5">
+                <fieldset className="grid gap-2">
+                  <legend className="mb-2 text-sm font-medium">{t("form_intent")}</legend>
+                  <div className="grid grid-cols-2 rounded-xl bg-muted p-1">
+                    {(["project", "job"] as const).map((id) => (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-pressed={intent === id}
+                        onClick={() => setIntent(id)}
+                        className={cn(
+                          "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                          intent === id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        {intent === id && (
+                          <motion.span
+                            layoutId="intent-pill"
+                            className="absolute inset-0 rounded-lg bg-background shadow-sm"
+                            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                          />
+                        )}
+                        <span className="relative">
+                          {t(id === "project" ? "form_intent_project" : "form_intent_job")}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+
+                {intent === "project" && (
+                  <motion.fieldset
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    className="grid gap-2 overflow-hidden"
+                  >
+                    <legend className="mb-2 text-sm font-medium">{t("form_services")}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {serviceOptions.map(({ key, label }) => {
+                        const on = picked.includes(label);
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => toggleService(label)}
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-all active:scale-95",
+                              on
+                                ? "border-primary bg-primary/10 text-primary"
+                                : "text-muted-foreground hover:border-foreground/30 hover:text-foreground"
+                            )}
+                          >
+                            {on && <Check className="size-3.5" />}
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </motion.fieldset>
+                )}
+
+                <div className="grid gap-5 sm:grid-cols-2">
                 <div className="grid gap-2">
                   <label htmlFor="name" className="text-sm font-medium">
                     {t("form_name")}
@@ -174,13 +263,26 @@ export const Contact = () => {
                   />
                 </div>
                 <div className="grid gap-2">
+                  <label htmlFor="company" className="text-sm font-medium">
+                    {t("form_company")}
+                  </label>
+                  <Input
+                    id="company"
+                    name="company"
+                    autoComplete="organization"
+                    placeholder={t("form_company_ph")}
+                    className="h-11"
+                  />
+                </div>
+                </div>
+                <div className="grid gap-2">
                   <label htmlFor="subject" className="text-sm font-medium">
                     {t("form_subject")}
                   </label>
                   <Input
                     id="subject"
                     name="subject"
-                    placeholder={t("form_subject_ph")}
+                    placeholder={t(intent === "job" ? "form_subject_job" : "form_subject_project")}
                     className="h-11"
                   />
                 </div>
@@ -193,7 +295,7 @@ export const Contact = () => {
                     name="message"
                     required
                     rows={5}
-                    placeholder={t("form_message_ph")}
+                    placeholder={t(intent === "job" ? "form_message_ph_job" : "form_message_ph")}
                   />
                 </div>
 

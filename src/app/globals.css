@@ -85,3 +85,10 @@
     background-size: 48px 48px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-marquee {
+    animation: none;
+  }
+}

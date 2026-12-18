@@ -16,8 +16,16 @@ export const whatsappLink = (text?: string) =>
 
 export const sections = [
   { id: "about", key: "nav_about" },
+  { id: "services", key: "nav_services" },
   { id: "experience", key: "nav_experience" },
   { id: "projects", key: "nav_projects" },
-  { id: "tech", key: "nav_tech" },
   { id: "contact", key: "nav_contact" },
 ] as const;
+
+export type ContactIntent = "project" | "job";
+
+/** Abre a seção de contato já com o tipo de contato escolhido. */
+export const goToContact = (intent: ContactIntent) => {
+  window.dispatchEvent(new CustomEvent("contact-intent", { detail: intent }));
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+};

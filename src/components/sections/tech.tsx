@@ -60,6 +60,8 @@ const groups: { key: string; items: Tech[] }[] = [
   },
 ];
 
+const allTechs = groups.flatMap((g) => g.items);
+
 export const Technologies = () => {
   const { t } = useLanguage();
 
@@ -67,6 +69,23 @@ export const Technologies = () => {
     <section id="tech" className="py-20 md:py-28 bg-muted/40 border-y">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow={t("tech_eyebrow")} title={t("tech_title")} />
+
+        <div
+          aria-hidden
+          className="group relative mb-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
+        >
+          <div className="flex w-max animate-marquee gap-3 group-hover:[animation-play-state:paused]">
+            {[...allTechs, ...allTechs].map((tech, i) => (
+              <span
+                key={i}
+                className="flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium [&_svg]:size-5"
+              >
+                {tech.icon}
+                {tech.name}
+              </span>
+            ))}
+          </div>
+        </div>
 
         <div className="grid gap-6 md:grid-cols-3">
           {groups.map((group, i) => (

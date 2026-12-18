@@ -1,13 +1,14 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Bot, Code2, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/icons/github-icon";
 import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
+import { RotatingWords } from "@/components/rotating-words";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -58,27 +59,25 @@ export const Hero = () => {
             {...item(0.1)}
             className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            {t("hero_greeting")}{" "}
-            <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">
-              Leonardo
-            </span>
-            .
-            <span className="mt-2 block text-muted-foreground">
-              {t("hero_role")}
+            {t("hero_greeting")} Leonardo.
+            <span className="mt-3 block text-[1.6rem] leading-tight text-muted-foreground sm:text-4xl lg:text-5xl">
+              {t("hero_build")}{" "}
+              <RotatingWords
+                words={[
+                  t("hero_word_1"),
+                  t("hero_word_2"),
+                  t("hero_word_3"),
+                  t("hero_word_4"),
+                ]}
+              />
             </span>
           </motion.h1>
 
           <motion.p
             {...item(0.2)}
-            className="mt-6 max-w-2xl text-lg text-foreground/90 text-pretty"
+            className="mt-6 max-w-2xl text-lg text-muted-foreground text-pretty"
           >
             {t("hero_headline")}
-          </motion.p>
-          <motion.p
-            {...item(0.25)}
-            className="mt-3 max-w-2xl text-base text-muted-foreground text-pretty"
-          >
-            {t("hero_description")}
           </motion.p>
 
           <motion.div
@@ -97,8 +96,8 @@ export const Hero = () => {
               variant="outline"
               className="rounded-full px-6"
             >
-              <Link href="#projects">
-                {t("hero_cta_projects")}
+              <Link href="#services">
+                {t("hero_cta_services")}
                 <ArrowDownRight />
               </Link>
             </Button>
@@ -136,7 +135,7 @@ export const Hero = () => {
           initial={reduce ? false : { opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
-          className="relative mx-auto w-48 sm:w-60 md:w-72 order-first md:order-none"
+          className="relative mx-auto w-40 sm:w-60 md:w-72 order-first md:order-none"
         >
           <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/40 via-violet-500/20 to-transparent blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border bg-card p-2 shadow-xl">
@@ -148,6 +147,14 @@ export const Hero = () => {
               priority
               className="aspect-square w-full rounded-[1.5rem] object-cover"
             />
+          </div>
+          <div className="absolute -left-6 top-8 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex items-center gap-2">
+            <Bot className="size-4 text-primary" />
+            {t("hero_word_1")}
+          </div>
+          <div className="absolute -right-4 bottom-10 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur [animation-delay:1.5s] sm:flex items-center gap-2">
+            <Code2 className="size-4 text-violet-500" />
+            React · .NET
           </div>
         </motion.div>
       </div>

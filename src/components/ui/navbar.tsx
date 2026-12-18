@@ -70,7 +70,7 @@ export const Header = () => {
           <span className="hidden sm:inline">Leonardo Coradini</span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
           {sections.map(({ id, key }) => (
             <Link
               key={id}
@@ -91,7 +91,7 @@ export const Header = () => {
         <div className="flex items-center gap-1">
           <LangSwitcher />
           <ModeToggle />
-          <Button asChild size="sm" className="ml-2 hidden md:inline-flex rounded-full">
+          <Button asChild size="sm" className="ml-2 hidden lg:inline-flex rounded-full">
             <Link href="#contact">{t("hero_cta_contact")}</Link>
           </Button>
           <Sheet>
@@ -99,7 +99,7 @@ export const Header = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden rounded-full"
+                className="lg:hidden rounded-full"
                 aria-label={t("nav_open_menu")}
               >
                 <Menu className="size-5" />

@@ -34,13 +34,5 @@ export const useProjects = (): ProjectCardProps[] => {
       techs: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       urlRepository: "https://github.com/leomalini/NLW-Connect",
     },
-    {
-      urlSite: "https://leonardocoradini.vercel.app/",
-      img: "/images/portfolioImg.png",
-      title: t("personal_portfolio_title"),
-      description: t("personal_portfolio_description"),
-      techs: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-      urlRepository: "https://github.com/leomalini/portfolio",
-    },
   ];
 };
