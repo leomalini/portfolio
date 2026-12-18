@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Users } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
@@ -149,10 +149,17 @@ const WorkProjects = () => {
       iconColor: "text-violet-500",
       techs: ["React", "TypeScript", "GraphQL", "C#", ".NET"],
     },
+    {
+      key: "flamengo",
+      icon: Trophy,
+      gradient: "from-red-500/25 via-rose-500/10 to-transparent",
+      iconColor: "text-red-500",
+      techs: ["Next.js", "React", "TypeScript"],
+    },
   ];
 
   return (
-    <div className="grid gap-5 md:grid-cols-2">
+    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {items.map(({ key, icon: Icon, gradient, iconColor, techs }, i) => (
         <Reveal key={key} delay={i * 0.08}>
           <SpotlightCard className="h-full">

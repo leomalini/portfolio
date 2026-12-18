@@ -8,7 +8,7 @@ import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { RotatingWords } from "@/components/rotating-words";
-import { CodeWindow } from "@/components/code-window";
+import { OutcomesCard } from "@/components/outcomes-card";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -135,11 +135,11 @@ export const Hero = () => {
           initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
-          className="relative w-full lg:w-[420px]"
+          className="relative w-full lg:w-[400px]"
         >
           <div aria-hidden className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/30 via-violet-500/20 to-transparent blur-2xl" />
           <div className="relative">
-            <CodeWindow />
+            <OutcomesCard />
           </div>
           <div className="absolute -left-5 -bottom-5 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex items-center gap-2">
             <Bot className="size-4 text-primary" />

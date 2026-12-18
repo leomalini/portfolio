@@ -197,6 +197,21 @@ export const translations: Translations = {
   footer_back_top: { pt: "Voltar ao topo", en: "Back to top" },
 
   // ===== Conteúdo renovado =====
+  outcomes_title: { pt: "O que seu negócio ganha", en: "What your business gets" },
+  outcomes_subtitle: { pt: "Soluções sob medida, do início ao fim", en: "Tailored solutions, start to finish" },
+  outcome_1_title: { pt: "Atendimento 24h com IA", en: "24/7 AI support" },
+  outcome_1_desc: { pt: "Responde clientes no WhatsApp a qualquer hora", en: "Answers customers on WhatsApp at any time" },
+  outcome_2_title: { pt: "Site rápido e profissional", en: "Fast, professional website" },
+  outcome_2_desc: { pt: "Feito para ser encontrado e gerar contatos", en: "Built to be found and bring in leads" },
+  outcome_3_title: { pt: "Clientes organizados", en: "Organized customers" },
+  outcome_3_desc: { pt: "Um CRM com tudo em um só lugar", en: "A CRM with everything in one place" },
+  outcome_4_title: { pt: "Cobranças automáticas", en: "Automatic billing" },
+  outcome_4_desc: { pt: "Links de pagamento e lembretes sem esforço", en: "Payment links and reminders, effortlessly" },
+  flamengo_title: { pt: "Flamengo · Hub Digital", en: "Flamengo · Digital Hub" },
+  flamengo_desc: {
+    pt: "Hub digital do Clube de Regatas do Flamengo, com experiências interativas em tempo real para a torcida. Atuo no desenvolvimento da plataforma, com foco em estabilidade para muitos acessos simultâneos.",
+    en: "Clube de Regatas do Flamengo's digital hub, with real-time interactive experiences for fans. I work on the platform's development, focused on staying stable under many simultaneous users.",
+  },
   hero_badge: {
     pt: "Desenvolvedor Full Stack",
     en: "Full Stack Developer",
@@ -207,8 +222,8 @@ export const translations: Translations = {
   hero_word_3: { pt: "CRMs sob medida", en: "custom CRMs" },
   hero_word_4: { pt: "sistemas web completos", en: "complete web systems" },
   hero_headline: {
-    pt: "Desenvolvedor Full Stack com React, Next.js, TypeScript, C# e .NET. Construo produtos do front ao back, com foco em experiência do usuário e performance.",
-    en: "Full Stack Developer working with React, Next.js, TypeScript, C# and .NET. I build products from front to back end, focused on user experience and performance.",
+    pt: "Crio sites, sistemas e automações que ajudam empresas a vender mais e perder menos tempo com tarefas repetitivas. Do atendimento no WhatsApp com inteligência artificial ao controle de clientes e pagamentos.",
+    en: "I build websites, systems and automations that help businesses sell more and spend less time on repetitive tasks. From AI-powered WhatsApp support to managing customers and payments.",
   },
   hero_cta_services: { pt: "Ver serviços", en: "See services" },
 
@@ -217,36 +232,14 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Desenvolvedor Full Stack com mais de três anos de atuação em produtos em produção, do frontend à camada de dados. Minha base técnica combina React, Next.js e TypeScript na construção de interfaces performáticas e acessíveis com C# e .NET no desenvolvimento de APIs e serviços, integrados via GraphQL, REST e webhooks.",
-    en: "Full Stack developer with more than three years of experience on production products, from the frontend to the data layer. My technical foundation combines React, Next.js and TypeScript for performant, accessible interfaces with C# and .NET for APIs and services, integrated through GraphQL, REST and webhooks.",
+    pt: "Sou desenvolvedor Full Stack há mais de três anos. Na prática, isso significa que cuido de um produto digital por inteiro: da tela que o cliente vê e usa até o sistema que funciona por trás, guardando informações, processando pedidos e conversando com outras ferramentas.",
+    en: "I've been a Full Stack developer for more than three years. In practice, that means I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and talking to other tools.",
   },
   about_p2: {
-    pt: "Atuo em plataformas de marketplace e vendas com fluxos críticos de catálogo, pedidos e pagamentos. Nesse contexto, trabalho com arquitetura de componentes, tipagem estática, otimização de renderização e carregamento e evolução incremental de código existente, incluindo migrações de módulos para TypeScript.",
-    en: "I work on marketplace and sales platforms with critical catalog, order and payment flows. In that context I deal with component architecture, static typing, rendering and loading optimization, and incremental evolution of existing code, including migrating modules to TypeScript.",
+    pt: "Trabalho em plataformas de grandes marcas, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, que funcionam bem tanto para quem compra quanto para quem administra.",
+    en: "I work on platforms for major brands, where every detail matters: a slow page or a confusing checkout means a lost customer. That's why I focus on fast, stable and easy-to-use systems that work well both for buyers and for the people running the business.",
   },
-  stat_years: { pt: "anos de experiência", en: "years of experience" },
-  stat_products: { pt: "produtos em produção", en: "products in production" },
-  stat_companies: { pt: "empresas de tecnologia", en: "tech companies" },
 
-  journey_title: { pt: "Minha trajetória", en: "My journey" },
-  journey_1_year: { pt: "2023", en: "2023" },
-  journey_1: {
-    pt: "Estágio na Leaf: RPA com Selenium e sistemas em .NET",
-    en: "Internship at Leaf: RPA with Selenium and .NET systems",
-  },
-  journey_2_year: { pt: "2024", en: "2024" },
-  journey_2: {
-    pt: "Globalsys: estágio de frontend com React e Next.js",
-    en: "Globalsys: frontend internship with React and Next.js",
-  },
-  journey_3_year: {
-    pt: "2025 – hoje",
-    en: "2025 – today",
-  },
-  journey_3: {
-    pt: "Desenvolvedor Full Stack na Globalsys",
-    en: "Full Stack Developer at Globalsys",
-  },
 
   audience_client_cta: { pt: "Pedir um orçamento", en: "Request a quote" },
 
@@ -394,8 +387,8 @@ export const translations: Translations = {
   widget_open: { pt: "Abrir contato", en: "Open contact" },
   widget_close: { pt: "Fechar contato", en: "Close contact" },
   about_p3: {
-    pt: "Minha trajetória começou em automação de processos com RPA e Selenium, o que consolidou uma abordagem orientada ao problema de negócio. Hoje aplico essa visão em integrações com LLMs e meios de pagamento, como no AdvTool, sistema de gestão jurídica com acompanhamento processual e atendimento automatizado via WhatsApp.",
-    en: "My career started in process automation with RPA and Selenium, which shaped a business-problem-driven approach. Today I apply that mindset to integrations with LLMs and payment providers, as in AdvTool, a legal management system with case tracking and automated WhatsApp support.",
+    pt: "Também desenvolvo soluções com inteligência artificial e automação. Um exemplo é o AdvTool, sistema para escritórios de advocacia que organiza processos, clientes, agenda e finanças em um só lugar, com um assistente que atende os clientes pelo WhatsApp.",
+    en: "I also build solutions with artificial intelligence and automation. One example is AdvTool, a system for law firms that brings cases, clients, calendar and finances together in one place, with an assistant that answers clients on WhatsApp.",
   },
   advtool_feature_5: {
     pt: "Dashboards e indicadores",
