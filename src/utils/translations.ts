@@ -244,8 +244,8 @@ export const translations: Translations = {
     en: "2025 – today",
   },
   journey_3: {
-    pt: "Full Stack na Globalsys, em marketplace e seminovos",
-    en: "Full Stack at Globalsys, on marketplace and used-car products",
+    pt: "Desenvolvedor Full Stack na Globalsys",
+    en: "Full Stack Developer at Globalsys",
   },
   journey_4_year: {
     pt: "Projeto próprio",
