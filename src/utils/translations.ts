@@ -199,8 +199,8 @@ export const translations: Translations = {
 
   // ===== Conteúdo renovado =====
   hero_badge: {
-    pt: "Aceitando novos projetos e propostas",
-    en: "Open to new projects and job offers",
+    pt: "Desenvolvedor Full Stack na Globalsys",
+    en: "Full Stack Developer at Globalsys",
   },
   hero_build: { pt: "Eu construo", en: "I build" },
   hero_word_1: { pt: "automações com IA", en: "AI automations" },

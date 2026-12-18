@@ -23,7 +23,7 @@ export const CodeWindow = () => {
     [{ text: "  frontend", cls: p }, { text: ": [", cls: m }, { text: '"React"', cls: s }, { text: ", ", cls: m }, { text: '"Next.js"', cls: s }, { text: ", ", cls: m }, { text: '"TS"', cls: s }, { text: "],", cls: m }],
     [{ text: "  backend", cls: p }, { text: ": [", cls: m }, { text: '"C#"', cls: s }, { text: ", ", cls: m }, { text: '".NET"', cls: s }, { text: ", ", cls: m }, { text: '"GraphQL"', cls: s }, { text: "],", cls: m }],
     [{ text: "  builds", cls: p }, { text: ": [", cls: m }, { text: pt ? '"IA"' : '"AI"', cls: s }, { text: ", ", cls: m }, { text: '"sites"', cls: s }, { text: ", ", cls: m }, { text: '"CRMs"', cls: s }, { text: "],", cls: m }],
-    [{ text: "  available", cls: p }, { text: ": ", cls: m }, { text: "true", cls: k }, { text: ",", cls: m }],
+    [{ text: "  company", cls: p }, { text: ": ", cls: m }, { text: '"Globalsys"', cls: s }, { text: ",", cls: m }],
     [{ text: "};", cls: m }],
   ];
 
