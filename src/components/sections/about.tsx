@@ -41,7 +41,7 @@ const Stat = ({
 export const About = () => {
   const { t } = useLanguage();
 
-  const journey = [1, 2, 3, 4].map((n) => ({
+  const journey = [1, 2, 3].map((n) => ({
     year: t(`journey_${n}_year`),
     text: t(`journey_${n}`),
   }));
@@ -95,11 +95,9 @@ export const About = () => {
                     aria-hidden
                     className={cn(
                       "absolute -left-[6px] top-1 size-3 rounded-full",
-                      i === 2
+                      i === journey.length - 1
                         ? "bg-emerald-500 ring-4 ring-emerald-500/20"
-                        : i === 3
-                          ? "bg-violet-500"
-                          : "bg-primary"
+                        : "bg-primary"
                     )}
                   />
                   <span className="font-mono text-xs text-primary">{step.year}</span>

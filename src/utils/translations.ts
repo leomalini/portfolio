@@ -247,14 +247,6 @@ export const translations: Translations = {
     pt: "Desenvolvedor Full Stack na Globalsys",
     en: "Full Stack Developer at Globalsys",
   },
-  journey_4_year: {
-    pt: "Projeto próprio",
-    en: "Side project",
-  },
-  journey_4: {
-    pt: "AdvTool, sistema para escritórios de advocacia, desenvolvido junto com o trabalho na Globalsys",
-    en: "AdvTool, a system for law firms, built alongside my work at Globalsys",
-  },
 
   audience_client_cta: { pt: "Pedir um orçamento", en: "Request a quote" },
 
