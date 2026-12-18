@@ -41,7 +41,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-8 md:px-8 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {site.name}. {t("footer_rights")}
+        © {new Date().getFullYear()} {site.name}
       </div>
     </footer>
   );

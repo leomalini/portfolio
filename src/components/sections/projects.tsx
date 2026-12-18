@@ -119,11 +119,6 @@ const FeaturedProject = () => {
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-1.5">
-          {["InfinitePay", "WhatsApp", "IA / AI"].map((tag) => (
-            <Tag key={tag}>{tag}</Tag>
-          ))}
-        </div>
       </div>
       <div className="relative flex min-h-[380px] items-center justify-center overflow-hidden border-t bg-gradient-to-br from-primary/10 via-violet-500/10 to-emerald-500/10 p-6 sm:p-10 lg:border-l lg:border-t-0">
         <div aria-hidden className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />

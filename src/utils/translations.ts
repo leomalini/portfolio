@@ -195,7 +195,6 @@ export const translations: Translations = {
     en: "Full Stack Developer · Espírito Santo, Brazil",
   },
   footer_back_top: { pt: "Voltar ao topo", en: "Back to top" },
-  footer_rights: { pt: "Feito com Next.js e Tailwind.", en: "Built with Next.js and Tailwind." },
 
   // ===== Conteúdo renovado =====
   hero_badge: {
