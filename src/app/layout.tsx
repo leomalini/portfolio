@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/ui/navbar";
 import Footer from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { ContactWidget } from "@/components/contact-widget";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -90,6 +91,7 @@ export default function RootLayout({
             <Header />
             <main id="content">{children}</main>
             <Footer />
+            <ContactWidget />
             <Analytics />
           </ThemeProvider>
         </LanguageProvider>

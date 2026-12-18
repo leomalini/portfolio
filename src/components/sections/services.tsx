@@ -6,7 +6,6 @@ import { SpotlightCard } from "@/components/spotlight-card";
 import { Reveal } from "@/components/reveal";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { goToContact } from "@/lib/site";
 
 export const Services = () => {
   const { t } = useLanguage();
@@ -92,9 +91,11 @@ export const Services = () => {
         </ol>
 
         <Reveal className="mt-12 flex justify-center">
-          <Button size="lg" className="rounded-full px-6" onClick={() => goToContact("project")}>
-            {t("audience_client_cta")}
-            <ArrowRight />
+          <Button asChild size="lg" className="rounded-full px-6">
+            <a href="#contact">
+              {t("audience_client_cta")}
+              <ArrowRight />
+            </a>
           </Button>
         </Reveal>
       </div>

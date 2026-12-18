@@ -21,11 +21,3 @@ export const sections = [
   { id: "projects", key: "nav_projects" },
   { id: "contact", key: "nav_contact" },
 ] as const;
-
-export type ContactIntent = "project" | "job";
-
-/** Abre a seção de contato já com o tipo de contato escolhido. */
-export const goToContact = (intent: ContactIntent) => {
-  window.dispatchEvent(new CustomEvent("contact-intent", { detail: intent }));
-  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-};

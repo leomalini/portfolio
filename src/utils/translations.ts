@@ -341,26 +341,15 @@ export const translations: Translations = {
     en: "Let's talk",
   },
   contact_subtitle: {
-    pt: "Conte o que você precisa, seja um projeto ou uma vaga. Eu respondo pessoalmente.",
-    en: "Tell me what you need, whether it's a project or a job opening. I reply personally.",
+    pt: "Tem um projeto, uma vaga ou uma ideia? Me mande uma mensagem.",
+    en: "Have a project, a job opening or an idea? Send me a message.",
   },
-  form_intent: { pt: "Sobre o que é?", en: "What's it about?" },
-  form_intent_project: { pt: "Um projeto", en: "A project" },
-  form_intent_job: { pt: "Uma vaga", en: "A job opening" },
-  form_services: { pt: "O que você precisa?", en: "What do you need?" },
   form_company: { pt: "Empresa", en: "Company" },
   form_company_ph: { pt: "Nome da empresa (opcional)", en: "Company name (optional)" },
   form_message_ph: {
-    pt: "Conte um pouco sobre o seu negócio e o que você quer resolver",
-    en: "Tell me a bit about your business and what you want to solve",
+    pt: "Conte um pouco sobre o que você precisa",
+    en: "Tell me a bit about what you need",
   },
-  form_message_ph_job: {
-    pt: "Conte sobre a vaga, o time e o modelo de trabalho",
-    en: "Tell me about the role, the team and the work model",
-  },
-  form_subject_project: { pt: "Orçamento de projeto", en: "Project quote" },
-  form_subject_job: { pt: "Oportunidade de vaga", en: "Job opportunity" },
-  form_services_label: { pt: "Interesse", en: "Interested in" },
   about_values_title: {
     pt: "Como eu trabalho",
     en: "How I work",
@@ -401,4 +390,16 @@ export const translations: Translations = {
     pt: "Atendimento no WhatsApp com IA",
     en: "AI-powered WhatsApp support",
   },
+  form_subject_ph: {
+    pt: "Ex.: Orçamento, vaga, parceria",
+    en: "e.g. Quote, job opening, partnership",
+  },
+  widget_title: { pt: "Fale comigo", en: "Get in touch" },
+  widget_subtitle: {
+    pt: "Escolha o canal que preferir",
+    en: "Pick the channel you prefer",
+  },
+  widget_form: { pt: "Enviar uma mensagem", en: "Send a message" },
+  widget_open: { pt: "Abrir contato", en: "Open contact" },
+  widget_close: { pt: "Fechar contato", en: "Close contact" },
 };
