@@ -1,7 +1,6 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Bot, Code2, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Bot, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/icons/github-icon";
@@ -9,6 +8,7 @@ import { LinkedinIcon } from "@/components/icons/linkedin-icon";
 import { EmailIcon } from "@/components/icons/email-icon";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { RotatingWords } from "@/components/rotating-words";
+import { CodeWindow } from "@/components/code-window";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -43,7 +43,7 @@ export const Hero = () => {
         className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-primary/15 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:px-8">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1fr_auto] md:px-8">
         <div>
           <motion.div {...item(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs text-muted-foreground backdrop-blur">
@@ -132,29 +132,18 @@ export const Hero = () => {
         </div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
-          className="relative mx-auto w-40 sm:w-60 md:w-72 order-first md:order-none"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
+          className="relative w-full lg:w-[420px]"
         >
-          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/40 via-violet-500/20 to-transparent blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border bg-card p-2 shadow-xl">
-            <Image
-              src="/images/profile.jpeg"
-              alt={t("hero_photo_alt")}
-              width={400}
-              height={400}
-              priority
-              className="aspect-square w-full rounded-[1.5rem] object-cover"
-            />
+          <div aria-hidden className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/30 via-violet-500/20 to-transparent blur-2xl" />
+          <div className="relative">
+            <CodeWindow />
           </div>
-          <div className="absolute -left-6 top-8 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex items-center gap-2">
+          <div className="absolute -left-5 -bottom-5 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur sm:flex items-center gap-2">
             <Bot className="size-4 text-primary" />
             {t("hero_word_1")}
-          </div>
-          <div className="absolute -right-4 bottom-10 hidden animate-float rounded-xl border bg-background/90 px-3 py-2 text-xs font-medium shadow-lg backdrop-blur [animation-delay:1.5s] sm:flex items-center gap-2">
-            <Code2 className="size-4 text-violet-500" />
-            React · .NET
           </div>
         </motion.div>
       </div>

@@ -21,10 +21,6 @@ export const translations: Translations = {
   hero_cta_contact: { pt: "Fale comigo", en: "Get in touch" },
   hero_cta_projects: { pt: "Ver projetos", en: "See projects" },
   hero_location: { pt: "Espírito Santo, Brasil", en: "Espírito Santo, Brazil" },
-  hero_photo_alt: {
-    pt: "Foto de Leonardo Malini Coradini",
-    en: "Photo of Leonardo Malini Coradini",
-  },
 
   // Sobre
   about_eyebrow: { pt: "Sobre mim", en: "About me" },
@@ -115,20 +111,20 @@ export const translations: Translations = {
 
   advtool_title: { pt: "AdvTool", en: "AdvTool" },
   advtool_description: {
-    pt: "Sistema que centraliza a operação do cliente: cobranças integradas à InfinitePay, atendimento pelo WhatsApp e um assistente com IA que responde clientes automaticamente.",
-    en: "A system that centralizes the client's operation: billing integrated with InfinitePay, WhatsApp support and an AI assistant that answers customers automatically.",
+    pt: "Sistema completo para escritórios de advocacia. Reúne acompanhamento processual, gestão de clientes, cobranças pela InfinitePay e atendimento pelo WhatsApp com um assistente de IA que responde clientes sobre o andamento dos processos.",
+    en: "A complete system for law firms. It brings together case tracking, client management, billing through InfinitePay and WhatsApp support with an AI assistant that updates clients on their cases.",
   },
   advtool_feature_1: {
-    pt: "Cobranças e pagamentos via InfinitePay",
-    en: "Billing and payments through InfinitePay",
+    pt: "Acompanhamento processual",
+    en: "Case tracking",
   },
   advtool_feature_2: {
-    pt: "Atendimento integrado ao WhatsApp",
-    en: "Customer support integrated with WhatsApp",
+    pt: "Gestão de clientes",
+    en: "Client management",
   },
   advtool_feature_3: {
-    pt: "Atendimento automatizado com IA",
-    en: "AI-powered automated support",
+    pt: "Cobranças e pagamentos via InfinitePay",
+    en: "Billing and payments via InfinitePay",
   },
   advtool_mock_paid: { pt: "Pagamento confirmado", en: "Payment confirmed" },
   advtool_mock_ai: { pt: "Resposta da IA", en: "AI reply" },
@@ -195,8 +191,8 @@ export const translations: Translations = {
 
   // Rodapé
   footer_tagline: {
-    pt: "Desenvolvedor Full Stack no Espírito Santo, Brasil.",
-    en: "Full Stack Developer in Espírito Santo, Brazil.",
+    pt: "Desenvolvedor Full Stack · Espírito Santo, Brasil",
+    en: "Full Stack Developer · Espírito Santo, Brazil",
   },
   footer_back_top: { pt: "Voltar ao topo", en: "Back to top" },
   footer_rights: { pt: "Feito com Next.js e Tailwind.", en: "Built with Next.js and Tailwind." },
@@ -212,26 +208,26 @@ export const translations: Translations = {
   hero_word_3: { pt: "CRMs sob medida", en: "custom CRMs" },
   hero_word_4: { pt: "sistemas web completos", en: "complete web systems" },
   hero_headline: {
-    pt: "Desenvolvedor Full Stack na Globalsys e consultor para empresas que querem automatizar o atendimento, vender mais online e organizar a operação.",
-    en: "Full Stack Developer at Globalsys and consultant for businesses that want to automate support, sell more online and organize their operation.",
+    pt: "Desenvolvedor Full Stack com React, Next.js, TypeScript, C# e .NET. Atualmente na Globalsys, construindo produtos do front ao back.",
+    en: "Full Stack Developer working with React, Next.js, TypeScript, C# and .NET. Currently at Globalsys, building products from front to back end.",
   },
   hero_cta_services: { pt: "Ver serviços", en: "See services" },
 
   about_title: {
-    pt: "Tecnologia que resolve problema de verdade",
-    en: "Technology that solves real problems",
+    pt: "Quem sou",
+    en: "Who I am",
   },
   about_p1: {
-    pt: "Sou o Leonardo, desenvolvedor Full Stack do Espírito Santo. Comecei em 2023 na Leaf, automatizando processos com C#, .NET e Selenium, e foi ali que percebi o quanto a tecnologia pode tirar trabalho repetitivo das mãos das pessoas.",
-    en: "I'm Leonardo, a Full Stack developer from Espírito Santo, Brazil. I started in 2023 at Leaf, automating processes with C#, .NET and Selenium, and that's where I saw how much technology can take repetitive work off people's hands.",
+    pt: "Sou desenvolvedor Full Stack no Espírito Santo. Trabalho com React, Next.js e TypeScript no frontend e com C#, .NET e GraphQL no backend.",
+    en: "I'm a Full Stack developer based in Espírito Santo, Brazil. I work with React, Next.js and TypeScript on the frontend and C#, .NET and GraphQL on the backend.",
   },
   about_p2: {
-    pt: "Em 2024 entrei na Globalsys como estagiário de frontend e hoje sou Full Stack, atuando em produtos como a Águia Branca Seminovos e o Braveo Marketplace. No dia a dia construo interfaces em React e Next.js, APIs em C# e .NET e integrações com GraphQL, sempre de olho em performance e experiência do usuário.",
-    en: "In 2024 I joined Globalsys as a frontend intern and today I'm a Full Stack developer, working on products like Águia Branca Seminovos and Braveo Marketplace. Day to day I build interfaces in React and Next.js, APIs in C# and .NET and GraphQL integrations, always mindful of performance and user experience.",
+    pt: "Comecei em 2023 na Leaf, automatizando processos com Selenium e .NET. Na Globalsys, passei de estagiário de frontend a Full Stack e hoje atuo em produtos como a Águia Branca Seminovos e o Braveo Marketplace.",
+    en: "I started in 2023 at Leaf, automating processes with Selenium and .NET. At Globalsys I grew from frontend intern to Full Stack, and today I work on products like Águia Branca Seminovos and Braveo Marketplace.",
   },
   about_p3: {
-    pt: "Em paralelo, desenvolvo soluções para empresas e profissionais que querem vender mais e gastar menos tempo no operacional: atendimento com IA no WhatsApp, sites, CRMs e sistemas sob medida com cobrança integrada.",
-    en: "In parallel, I build solutions for businesses and professionals who want to sell more and spend less time on operations: AI support on WhatsApp, websites, CRMs and custom systems with built-in billing.",
+    pt: "Também crio meus próprios produtos, como o AdvTool, e projetos sob medida: automações com IA, sites, CRMs e sistemas web.",
+    en: "I also build my own products, like AdvTool, and custom projects: AI automations, websites, CRMs and web systems.",
   },
   stat_years: { pt: "anos de experiência", en: "years of experience" },
   stat_products: { pt: "produtos em produção", en: "products in production" },
@@ -255,57 +251,11 @@ export const translations: Translations = {
   },
   journey_4_year: { pt: "Hoje", en: "Today" },
   journey_4: {
-    pt: "Projetos próprios de automação com IA, como o AdvTool",
-    en: "My own AI automation projects, like AdvTool",
+    pt: "Criação do AdvTool, sistema para escritórios de advocacia",
+    en: "Building AdvTool, a system for law firms",
   },
 
-  audience_label: { pt: "O que você procura?", en: "What are you looking for?" },
-  audience_job: { pt: "Contratar para uma vaga", en: "Hiring for a role" },
-  audience_client: { pt: "Contratar um projeto", en: "Hiring for a project" },
-  audience_job_title: {
-    pt: "Para empresas e recrutadores",
-    en: "For companies and recruiters",
-  },
-  audience_job_1: {
-    pt: "Mais de 3 anos em times de produto, do estágio a Full Stack",
-    en: "3+ years on product teams, from intern to Full Stack",
-  },
-  audience_job_2: {
-    pt: "Experiência com marketplace e plataforma de vendas em produção",
-    en: "Experience with a marketplace and a sales platform in production",
-  },
-  audience_job_3: {
-    pt: "React, Next.js, TypeScript, C#, .NET e GraphQL no dia a dia",
-    en: "React, Next.js, TypeScript, C#, .NET and GraphQL every day",
-  },
-  audience_job_4: {
-    pt: "Acostumado a trabalhar com produto, design e negócio",
-    en: "Used to working with product, design and business teams",
-  },
-  audience_job_cta: { pt: "Falar sobre uma vaga", en: "Talk about a role" },
-  audience_job_cta2: { pt: "Ver experiência", en: "See experience" },
-  audience_client_title: {
-    pt: "Para empresas e profissionais",
-    en: "For businesses and professionals",
-  },
-  audience_client_1: {
-    pt: "Atendimento com IA no WhatsApp, respondendo clientes a qualquer hora",
-    en: "AI support on WhatsApp, answering customers at any hour",
-  },
-  audience_client_2: {
-    pt: "Sites e landing pages rápidos, bonitos e prontos para o Google",
-    en: "Fast, good-looking websites and landing pages ready for Google",
-  },
-  audience_client_3: {
-    pt: "CRMs e sistemas sob medida, com cobrança integrada",
-    en: "Custom CRMs and systems with built-in billing",
-  },
-  audience_client_4: {
-    pt: "Contato direto comigo, do briefing à entrega",
-    en: "Direct contact with me, from briefing to delivery",
-  },
   audience_client_cta: { pt: "Pedir um orçamento", en: "Request a quote" },
-  audience_client_cta2: { pt: "Ver serviços", en: "See services" },
 
   // Serviços
   nav_services: { pt: "Serviços", en: "Services" },
@@ -385,12 +335,12 @@ export const translations: Translations = {
 
   // Contato
   contact_title: {
-    pt: "Vamos tirar sua ideia do papel?",
-    en: "Let's get your idea off the ground",
+    pt: "Vamos conversar?",
+    en: "Let's talk",
   },
   contact_subtitle: {
-    pt: "Conte o que você precisa, seja um projeto para o seu negócio ou uma vaga na sua empresa. Eu respondo pessoalmente.",
-    en: "Tell me what you need, whether it's a project for your business or a role at your company. I reply personally.",
+    pt: "Conte o que você precisa, seja um projeto ou uma vaga. Eu respondo pessoalmente.",
+    en: "Tell me what you need, whether it's a project or a job opening. I reply personally.",
   },
   form_intent: { pt: "Sobre o que é?", en: "What's it about?" },
   form_intent_project: { pt: "Um projeto", en: "A project" },
@@ -409,4 +359,44 @@ export const translations: Translations = {
   form_subject_project: { pt: "Orçamento de projeto", en: "Project quote" },
   form_subject_job: { pt: "Oportunidade de vaga", en: "Job opportunity" },
   form_services_label: { pt: "Interesse", en: "Interested in" },
+  about_values_title: {
+    pt: "Como eu trabalho",
+    en: "How I work",
+  },
+  value_1_title: {
+    pt: "Entender antes de codar",
+    en: "Understand before coding",
+  },
+  value_1: {
+    pt: "Começo pelo problema e pelo objetivo do negócio.",
+    en: "I start from the problem and the business goal.",
+  },
+  value_2_title: {
+    pt: "Entregas frequentes",
+    en: "Frequent deliveries",
+  },
+  value_2: {
+    pt: "Versões pequenas e funcionando, para validar cedo.",
+    en: "Small, working increments to validate early.",
+  },
+  value_3_title: {
+    pt: "Código que dura",
+    en: "Code that lasts",
+  },
+  value_3: {
+    pt: "Tipado, organizado e fácil de manter.",
+    en: "Typed, organized and easy to maintain.",
+  },
+  value_4_title: {
+    pt: "Performance e UX",
+    en: "Performance and UX",
+  },
+  value_4: {
+    pt: "Interfaces rápidas, acessíveis e agradáveis de usar.",
+    en: "Fast, accessible interfaces that feel good to use.",
+  },
+  advtool_feature_4: {
+    pt: "Atendimento no WhatsApp com IA",
+    en: "AI-powered WhatsApp support",
+  },
 };

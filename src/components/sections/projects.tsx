@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Bot, Car, Check, CreditCard, MessageCircle, ShoppingBag } from "lucide-react";
+import { Bot, Car, Check, CreditCard, MessageCircle, Scale, ShoppingBag, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
@@ -12,23 +12,24 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/utils/projects";
 import { cn } from "@/lib/utils";
 
-/** Simula uma conversa de atendimento: pergunta → IA responde → cobrança → pago. */
+/** Simula o atendimento do AdvTool: cliente pergunta do processo → IA responde → cobrança → pago. */
 const ChatDemo = () => {
   const { t, language } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { margin: "-80px" });
   const reduce = useReducedMotion();
-  const [step, setStep] = useState(reduce ? 4 : 0);
+  const [step, setStep] = useState(reduce ? 6 : 0);
 
   useEffect(() => {
-    if (reduce) return setStep(4);
+    if (reduce) return setStep(6);
     if (!inView) return;
-    const id = setInterval(() => setStep((s) => (s >= 5 ? 0 : s + 1)), 1400);
+    const id = setInterval(() => setStep((s) => (s >= 8 ? 0 : s + 1)), 1300);
     return () => clearInterval(id);
   }, [inView, reduce]);
 
   const pt = language === "pt";
   const bubble = "max-w-[85%] rounded-2xl px-3.5 py-2 text-sm shadow-sm";
+  const enter = { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 } };
 
   return (
     <div ref={ref} className="relative w-full max-w-sm rounded-3xl border bg-background/95 shadow-2xl backdrop-blur">
@@ -41,16 +42,13 @@ const ChatDemo = () => {
           <p className="text-xs text-emerald-600 dark:text-emerald-400">online</p>
         </div>
       </div>
-      <div className="flex h-[300px] flex-col justify-end gap-2.5 p-4">
+      <div className="flex h-[340px] flex-col justify-end gap-2.5 overflow-hidden p-4">
         <AnimatePresence initial={false}>
-          {step >= 0 && (
-            <motion.div key="q" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className={cn(bubble, "self-end rounded-br-md bg-emerald-500/15")}>
-              {pt ? "Oi! Quero contratar o serviço, como faço?" : "Hi! I'd like to hire the service. How does it work?"}
-            </motion.div>
-          )}
-          {step === 1 && (
-            <motion.div key="typing" layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          <motion.div key="q" layout {...enter} className={cn(bubble, "self-end rounded-br-md bg-emerald-500/15")}>
+            {pt ? "Oi! Tem novidade no meu processo?" : "Hi! Any news on my case?"}
+          </motion.div>
+          {(step === 1 || step === 4) && (
+            <motion.div key={`typing-${step}`} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className={cn(bubble, "flex gap-1 self-start rounded-bl-md bg-muted")}>
               {[0, 1, 2].map((d) => (
                 <span key={d} className="size-1.5 animate-bounce rounded-full bg-muted-foreground" style={{ animationDelay: `${d * 0.15}s` }} />
@@ -58,22 +56,29 @@ const ChatDemo = () => {
             </motion.div>
           )}
           {step >= 2 && (
-            <motion.div key="a" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className={cn(bubble, "self-start rounded-bl-md bg-muted")}>
+            <motion.div key="a" layout {...enter} className={cn(bubble, "self-start rounded-bl-md bg-muted")}>
               <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-primary">
                 <Bot className="size-3" /> {t("advtool_mock_ai")}
               </span>
-              {pt ? "Claro! O valor é R$ 350. Posso te enviar o link de pagamento?" : "Sure! It's R$ 350. Shall I send you the payment link?"}
+              {pt ? "Sim! Houve uma nova movimentação hoje: a audiência foi marcada." : "Yes! There was a new update today: the hearing has been scheduled."}
             </motion.div>
           )}
           {step >= 3 && (
-            <motion.div key="link" layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className={cn(bubble, "flex items-center gap-2 self-start rounded-bl-md border bg-card")}>
-              <CreditCard className="size-4 text-primary" />
-              <span className="font-mono text-xs">pay.infinitepay.io/…</span>
+            <motion.div key="case" layout {...enter} className="flex items-center gap-3 self-start rounded-2xl rounded-bl-md border bg-card px-3.5 py-2.5 text-xs shadow-sm">
+              <Scale className="size-4 shrink-0 text-violet-500" />
+              <div>
+                <p className="font-medium">{pt ? "Processo nº 0001234-56" : "Case no. 0001234-56"}</p>
+                <p className="text-muted-foreground">{pt ? "Audiência marcada" : "Hearing scheduled"}</p>
+              </div>
             </motion.div>
           )}
-          {step >= 4 && (
+          {step >= 5 && (
+            <motion.div key="link" layout {...enter} className={cn(bubble, "flex items-center gap-2 self-start rounded-bl-md border bg-card")}>
+              <CreditCard className="size-4 shrink-0 text-primary" />
+              <span className="text-xs">{pt ? "Honorários em aberto: link de pagamento" : "Pending fee: payment link"}</span>
+            </motion.div>
+          )}
+          {step >= 6 && (
             <motion.div key="paid" layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
               className="flex items-center gap-2 self-center rounded-full bg-emerald-500/15 px-3 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
               <Check className="size-3.5" /> {t("advtool_mock_paid")}
@@ -88,9 +93,10 @@ const ChatDemo = () => {
 const FeaturedProject = () => {
   const { t } = useLanguage();
   const features = [
-    { icon: CreditCard, label: t("advtool_feature_1") },
-    { icon: MessageCircle, label: t("advtool_feature_2") },
-    { icon: Bot, label: t("advtool_feature_3") },
+    { icon: Scale, label: t("advtool_feature_1") },
+    { icon: Users, label: t("advtool_feature_2") },
+    { icon: CreditCard, label: t("advtool_feature_3") },
+    { icon: MessageCircle, label: t("advtool_feature_4") },
   ];
 
   return (

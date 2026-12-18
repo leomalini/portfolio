@@ -24,7 +24,7 @@ export const RotatingWords = ({
       <span className="invisible col-start-1 row-start-1 whitespace-nowrap">
         {words.reduce((a, b) => (b.length > a.length ? b : a), "")}
       </span>
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence initial={false}>
         <motion.span
           key={words[i]}
           initial={{ y: "60%", opacity: 0, filter: "blur(6px)" }}

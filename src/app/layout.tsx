@@ -54,13 +54,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | Desenvolvedor Full Stack`,
     description,
-    images: [{ url: "/images/profile.jpeg", width: 400, height: 400 }],
   },
   twitter: {
     card: "summary",
     title: `${site.name} | Desenvolvedor Full Stack`,
     description,
-    images: ["/images/profile.jpeg"],
   },
 };
 
