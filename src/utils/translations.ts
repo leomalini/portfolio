@@ -111,20 +111,20 @@ export const translations: Translations = {
 
   advtool_title: { pt: "AdvTool", en: "AdvTool" },
   advtool_description: {
-    pt: "Sistema completo para escritórios de advocacia. Reúne acompanhamento processual, gestão de clientes, cobranças pela InfinitePay e atendimento pelo WhatsApp com um assistente de IA que responde clientes sobre o andamento dos processos.",
-    en: "A complete system for law firms. It brings together case tracking, client management, billing through InfinitePay and WhatsApp support with an AI assistant that updates clients on their cases.",
+    pt: "Plataforma de gestão para escritórios de advocacia que centraliza a operação em um só lugar: processos, clientes, agenda, finanças e atendimento, com um assistente de IA integrado ao WhatsApp.",
+    en: "A management platform for law firms that brings the whole operation into one place: cases, clients, calendar, finances and support, with an AI assistant integrated with WhatsApp.",
   },
   advtool_feature_1: {
     pt: "Acompanhamento processual",
     en: "Case tracking",
   },
   advtool_feature_2: {
-    pt: "Gestão de clientes",
-    en: "Client management",
+    pt: "CRM de clientes",
+    en: "Client CRM",
   },
   advtool_feature_3: {
-    pt: "Cobranças e pagamentos via InfinitePay",
-    en: "Billing and payments via InfinitePay",
+    pt: "Agenda de compromissos",
+    en: "Appointment calendar",
   },
   advtool_mock_paid: { pt: "Pagamento confirmado", en: "Payment confirmed" },
   advtool_mock_ai: { pt: "Resposta da IA", en: "AI reply" },
@@ -386,8 +386,8 @@ export const translations: Translations = {
     en: "Fast, accessible interfaces that feel good to use.",
   },
   advtool_feature_4: {
-    pt: "Atendimento no WhatsApp com IA",
-    en: "AI-powered WhatsApp support",
+    pt: "Financeiro e cobranças via InfinitePay",
+    en: "Finance and billing via InfinitePay",
   },
   form_subject_ph: {
     pt: "Ex.: Orçamento, vaga, parceria",
@@ -404,5 +404,13 @@ export const translations: Translations = {
   about_p3: {
     pt: "Minha trajetória começou em automação de processos com RPA e Selenium, o que consolidou uma abordagem orientada ao problema de negócio. Hoje aplico essa visão em integrações com LLMs e meios de pagamento, como no AdvTool, sistema de gestão jurídica com acompanhamento processual e atendimento automatizado via WhatsApp.",
     en: "My career started in process automation with RPA and Selenium, which shaped a business-problem-driven approach. Today I apply that mindset to integrations with LLMs and payment providers, as in AdvTool, a legal management system with case tracking and automated WhatsApp support.",
+  },
+  advtool_feature_5: {
+    pt: "Dashboards e indicadores",
+    en: "Dashboards and metrics",
+  },
+  advtool_feature_6: {
+    pt: "Assistente de IA no WhatsApp",
+    en: "AI assistant on WhatsApp",
   },
 };

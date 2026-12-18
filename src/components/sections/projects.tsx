@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Bot, Car, Check, CreditCard, MessageCircle, Scale, ShoppingBag, Users } from "lucide-react";
+import { BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
@@ -95,8 +95,10 @@ const FeaturedProject = () => {
   const features = [
     { icon: Scale, label: t("advtool_feature_1") },
     { icon: Users, label: t("advtool_feature_2") },
-    { icon: CreditCard, label: t("advtool_feature_3") },
-    { icon: MessageCircle, label: t("advtool_feature_4") },
+    { icon: CalendarDays, label: t("advtool_feature_3") },
+    { icon: CreditCard, label: t("advtool_feature_4") },
+    { icon: BarChart3, label: t("advtool_feature_5") },
+    { icon: Bot, label: t("advtool_feature_6") },
   ];
 
   return (
@@ -109,7 +111,7 @@ const FeaturedProject = () => {
           {t("advtool_title")}
         </h3>
         <p className="mt-3 text-muted-foreground text-pretty">{t("advtool_description")}</p>
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {features.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-3 text-sm">
               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary">
