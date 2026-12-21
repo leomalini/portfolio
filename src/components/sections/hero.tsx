@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight, Download, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowRight, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/icons/github-icon";
@@ -20,7 +20,7 @@ export const socialLinks = [
 ];
 
 export const Hero = () => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
 
   const item = (delay: number) => ({
@@ -100,12 +100,6 @@ export const Hero = () => {
                 {t("hero_cta_services")}
                 <ArrowDownRight />
               </Link>
-            </Button>
-            <Button asChild size="lg" variant="ghost" className="rounded-full px-5">
-              <a href={site.resume[language]} download>
-                <Download />
-                {t("resume_download")}
-              </a>
             </Button>
           </motion.div>
 

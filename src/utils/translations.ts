@@ -231,7 +231,6 @@ export const translations: Translations = {
     bocarosa_kpi_1: { pt: "Receita", en: "Revenue" },
   bocarosa_kpi_2: { pt: "Pedidos", en: "Orders" },
   bocarosa_kpi_3: { pt: "Conversão", en: "Conversion" },
-  resume_download: { pt: "Baixar currículo", en: "Download résumé" },
   globalsys_responsibility_7: {
     pt: "Dashboard de métricas internas para a Boca Rosa, integrando dados de diferentes fontes em painéis com KPIs e gráficos interativos.",
     en: "Internal metrics dashboard for Boca Rosa, integrating data from multiple sources into panels with KPIs and interactive charts.",

@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Leonardo Malini Coradini, desenvolvedor Full Stack. Automação com IA, agentes de IA no WhatsApp, integrações entre sistemas, sites, CRMs e dashboards sob medida. Veja projetos, experiência e baixe o currículo.";
+  "Leonardo Malini Coradini, desenvolvedor Full Stack. Automação com IA, agentes de IA no WhatsApp, integrações entre sistemas, sites, CRMs e dashboards sob medida. Veja projetos, experiência e entre em contato.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
