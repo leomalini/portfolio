@@ -70,7 +70,7 @@ export const DashboardDemo = () => {
           />
         ))}
       </div>
-      <p className="mt-2 text-right text-[10px] text-muted-foreground">{t("bocarosa_mock_note")}</p>
+      <p className="mt-2 text-right text-[10px] text-muted-foreground">{t("mock_illustrative")}</p>
     </div>
   );
 };

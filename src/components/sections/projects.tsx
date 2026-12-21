@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BarChart3, CalendarRange, Database, LineChart, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, CalendarRange, Database, LineChart, Bot, CalendarDays, Car, Check, CreditCard, FileText, Gauge, Globe, type LucideIcon, Scale, Search, ShoppingBag, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
@@ -9,6 +9,7 @@ import { Reveal } from "@/components/reveal";
 import { Tag } from "@/components/tag";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { DashboardDemo } from "@/components/dashboard-demo";
+import { CarSearchDemo, CmsDemo } from "@/components/brand-demos";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/utils/projects";
 import { cn } from "@/lib/utils";
@@ -133,62 +134,149 @@ const FeaturedProject = () => {
   );
 };
 
-const BocaRosaProject = () => {
-  const { t } = useLanguage();
-  const features = [
-    { icon: Database, label: t("bocarosa_feature_1") },
-    { icon: BarChart3, label: t("bocarosa_feature_2") },
-    { icon: LineChart, label: t("bocarosa_feature_3") },
-    { icon: CalendarRange, label: t("bocarosa_feature_4") },
-  ];
+type BrandFeatureProps = {
+  title: string;
+  description: string;
+  features: { icon: LucideIcon; label: string }[];
+  visual: ReactNode;
+  url?: string;
+  badge?: string;
+  reverse?: boolean;
+  accent: { panel: string; pill: string; icon: string };
+  techs: string[];
+};
 
+const BrandFeature = ({ title, description, features, visual, url, badge, reverse, accent, techs }: BrandFeatureProps) => {
+  const { t } = useLanguage();
   return (
     <article className="relative grid overflow-hidden rounded-3xl border bg-card lg:grid-cols-2">
-      <div className="relative order-last flex min-h-[340px] items-center justify-center overflow-hidden border-t bg-gradient-to-br from-pink-500/15 via-rose-400/10 to-amber-300/10 p-6 sm:p-10 lg:order-first lg:border-r lg:border-t-0">
+      <div
+        className={cn(
+          "relative order-last flex min-h-[340px] items-center justify-center overflow-hidden border-t p-6 sm:p-10 lg:border-t-0",
+          accent.panel,
+          reverse ? "lg:order-first lg:border-r" : "lg:border-l"
+        )}
+      >
         <div aria-hidden className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
         <div aria-hidden className="relative flex w-full justify-center">
-          <DashboardDemo />
+          {visual}
         </div>
       </div>
       <div className="flex flex-col justify-center p-6 sm:p-10">
         <div className="flex flex-wrap gap-2">
-          <span className="w-fit rounded-full bg-pink-500/10 px-3 py-1 text-xs font-medium text-pink-600 dark:text-pink-400">
+          <span className={cn("w-fit rounded-full px-3 py-1 text-xs font-medium", accent.pill)}>
             {t("project_featured")}
           </span>
-          <span className="w-fit rounded-full border px-3 py-1 text-xs text-muted-foreground">
-            {t("bocarosa_internal")}
-          </span>
+          {badge && (
+            <span className="w-fit rounded-full border px-3 py-1 text-xs text-muted-foreground">{badge}</span>
+          )}
         </div>
-        <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
-          {t("bocarosa_title")}
-        </h3>
-        <p className="mt-3 text-muted-foreground text-pretty">{t("bocarosa_description")}</p>
+        <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">{title}</h3>
+        <p className="mt-3 text-muted-foreground text-pretty">{description}</p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {features.map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-3 text-sm">
               <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary">
-                <Icon className="size-4 text-pink-500" />
+                <Icon className={cn("size-4", accent.icon)} />
               </span>
               {label}
             </li>
           ))}
         </ul>
+        <div className="mt-6 flex flex-wrap gap-1.5">
+          {techs.map((tech) => (
+            <Tag key={tech}>{tech}</Tag>
+          ))}
+        </div>
+        {url && (
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-primary"
+          >
+            {t("projects_visit")}
+            <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        )}
       </div>
     </article>
+  );
+};
+
+const BrandProjects = () => {
+  const { t } = useLanguage();
+  const items: BrandFeatureProps[] = [
+    {
+      title: t("flamengo_title"),
+      description: t("flamengo_desc"),
+      url: "https://www.flamengo.com.br/",
+      reverse: true,
+      visual: <CmsDemo />,
+      accent: {
+        panel: "bg-gradient-to-br from-red-600/15 via-neutral-500/10 to-transparent",
+        pill: "bg-red-600/10 text-red-700 dark:text-red-400",
+        icon: "text-red-600",
+      },
+      features: [
+        { icon: Globe, label: t("flamengo_feature_1") },
+        { icon: FileText, label: t("flamengo_feature_2") },
+        { icon: Users, label: t("flamengo_feature_3") },
+        { icon: Gauge, label: t("flamengo_feature_4") },
+      ],
+      techs: ["Next.js", "React", "TypeScript", "CMS"],
+    },
+    {
+      title: t("bocarosa_title"),
+      description: t("bocarosa_description"),
+      visual: <DashboardDemo />,
+      accent: {
+        panel: "bg-gradient-to-br from-pink-500/15 via-rose-400/10 to-amber-300/10",
+        pill: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
+        icon: "text-pink-500",
+      },
+      features: [
+        { icon: Database, label: t("bocarosa_feature_1") },
+        { icon: BarChart3, label: t("bocarosa_feature_2") },
+        { icon: LineChart, label: t("bocarosa_feature_3") },
+        { icon: CalendarRange, label: t("bocarosa_feature_4") },
+      ],
+      techs: ["React", "TypeScript", "Dashboards"],
+    },
+    {
+      title: t("aguia_title"),
+      description: t("aguia_desc"),
+      url: "https://aguiabrancaseminovos.com.br/",
+      reverse: true,
+      visual: <CarSearchDemo />,
+      accent: {
+        panel: "bg-gradient-to-br from-sky-500/15 via-primary/10 to-transparent",
+        pill: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
+        icon: "text-sky-600",
+      },
+      features: [
+        { icon: Search, label: t("aguia_feature_1") },
+        { icon: Car, label: t("aguia_feature_2") },
+        { icon: ShoppingBag, label: t("aguia_feature_3") },
+        { icon: Gauge, label: t("aguia_feature_4") },
+      ],
+      techs: ["Next.js", "React", "TypeScript", "C#", ".NET"],
+    },
+  ];
+  return (
+    <div className="mt-8 space-y-8">
+      {items.map((item) => (
+        <Reveal key={item.title}>
+          <BrandFeature {...item} />
+        </Reveal>
+      ))}
+    </div>
   );
 };
 
 const WorkProjects = () => {
   const { t } = useLanguage();
   const items = [
-    {
-      key: "aguia",
-      url: "https://aguiabrancaseminovos.com.br/",
-      icon: Car,
-      gradient: "from-sky-500/25 via-primary/10 to-transparent",
-      iconColor: "text-sky-500",
-      techs: ["Next.js", "React", "TypeScript", "C#", ".NET"],
-    },
     {
       key: "braveo",
       url: "https://braveoshop.com.br/",
@@ -197,18 +285,10 @@ const WorkProjects = () => {
       iconColor: "text-violet-500",
       techs: ["React", "TypeScript", "GraphQL", "C#", ".NET"],
     },
-    {
-      key: "flamengo",
-      url: "https://www.flamengo.com.br/",
-      icon: Trophy,
-      gradient: "from-red-500/25 via-rose-500/10 to-transparent",
-      iconColor: "text-red-500",
-      techs: ["Next.js", "React", "TypeScript", "CMS"],
-    },
   ];
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5">
       {items.map(({ key, url, icon: Icon, gradient, iconColor, techs }, i) => (
         <Reveal key={key} delay={i * 0.08}>
           <SpotlightCard className="h-full">
@@ -264,9 +344,7 @@ export const Projects = () => {
           <FeaturedProject />
         </Reveal>
 
-        <Reveal className="mt-8">
-          <BocaRosaProject />
-        </Reveal>
+        <BrandProjects />
 
         <Reveal className="mt-16 mb-6">
           <h3 className="text-lg font-semibold">{t("projects_work")}</h3>
