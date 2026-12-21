@@ -23,15 +23,23 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
   const [language, setLanguage] = useState<Language>("pt");
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem("language") as Language;
-    if (savedLanguage && (savedLanguage === "pt" || savedLanguage === "en")) {
-      setLanguage(savedLanguage);
+    try {
+      const savedLanguage = localStorage.getItem("language") as Language;
+      if (savedLanguage === "pt" || savedLanguage === "en") {
+        setLanguage(savedLanguage);
+      }
+    } catch {
+      // localStorage indisponível (ex.: modo privado ou iframe com sandbox)
     }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("language", language);
-    document.documentElement.lang = language;
+    try {
+      localStorage.setItem("language", language);
+    } catch {
+      // ignora: o idioma só não fica salvo
+    }
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
   }, [language]);
 
   const t = (key: string): string => {

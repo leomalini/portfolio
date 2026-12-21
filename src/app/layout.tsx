@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import { FloatingNav } from "@/components/ui/navbar";
-import { navItems } from "@/utils/nav-items";
-import Footer from "@/components/footer";
 import { Analytics } from "@vercel/analytics/next";
+import { Header } from "@/components/ui/navbar";
+import Footer from "@/components/footer";
+import { ScrollProgress } from "@/components/scroll-progress";
+import { ContactWidget } from "@/components/contact-widget";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { site } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,18 +20,60 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description =
+  "Leonardo Malini Coradini, desenvolvedor Full Stack. Automação com IA, agentes de IA no WhatsApp, integrações entre sistemas, sites, CRMs e dashboards sob medida. Veja projetos, experiência e entre em contato.";
+
 export const metadata: Metadata = {
-  title: "Leonardo Malini Coradini",
-  description: "...",
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | Desenvolvedor Full Stack`,
+    template: `%s | ${site.shortName}`,
+  },
+  description,
   keywords: [
-    "Web",
-    "FrontEnd Portfolio",
-    "Malini",
-    "Coradini",
-    "React Portfolio",
-    "Front Porfolio",
-    "FrontEnd Developer",
-    "FrontEnd Developer Portfolio",
+    "Leonardo Malini Coradini",
+    "Desenvolvedor Full Stack",
+    "Full Stack Developer",
+    "Automação com IA",
+    "Agentes de IA",
+    "Automação de processos",
+    "Integração de sistemas",
+    "Automação WhatsApp",
+    "CRM sob medida",
+    "Dashboards",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "C#",
+    ".NET",
+    "Portfólio",
+    "Automação com IA",
+    "Atendimento com IA no WhatsApp",
+    "Criação de sites",
+    "CRM sob medida",
+    "Espírito Santo",
+  ],
+  authors: [{ name: site.name, url: site.url }],
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    alternateLocale: "en_US",
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} | Desenvolvedor Full Stack`,
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name} | Desenvolvedor Full Stack`,
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
 };
 
@@ -39,9 +83,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         <LanguageProvider>
           <ThemeProvider
@@ -50,12 +94,12 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <FloatingNav navItems={navItems} />
-            <main className="min-h-screen flex flex-col gap-6  items-center justify-center space-y-12 px-10 py-10 pt-20 md:pt-32">
-              {children}
-              <Analytics />
-            </main>
+            <ScrollProgress />
+            <Header />
+            <main id="content">{children}</main>
             <Footer />
+            <ContactWidget />
+            <Analytics />
           </ThemeProvider>
         </LanguageProvider>
       </body>

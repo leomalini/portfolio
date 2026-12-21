@@ -1,17 +1,21 @@
-import { Fragment } from "react";
-
+import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
+import { Services } from "@/components/sections/services";
 import { Experiences } from "@/components/sections/experiences";
-import { Technologies } from "@/components/sections/tech";
 import { Projects } from "@/components/sections/projects";
+import { Technologies } from "@/components/sections/tech";
+import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <Fragment>
+    <>
+      <Hero />
       <About />
+      <Services />
+      <Projects />
       <Experiences />
       <Technologies />
-      <Projects />
-    </Fragment>
+      <Contact />
+    </>
   );
 }

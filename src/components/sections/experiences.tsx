@@ -1,113 +1,89 @@
 "use client";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
-import {
-  Timeline,
-  TimelineContent,
-  TimelineDot,
-  TimelineHeading,
-  TimelineItem,
-  TimelineLine,
-} from "@/components/ui/timeline";
+import { ArrowUpRight } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
+import { Tag } from "@/components/tag";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useExperiences } from "@/utils/experiences";
-import Link from "next/link";
 
 export const Experiences = () => {
   const experiences = useExperiences();
   const { t } = useLanguage();
 
   return (
-    <section id="experiences" className="container">
-      <div className="flex flex-col  gap-8 md:gap-12 items-center justify-center">
-        <p className="text-start w-full font-bold text-4xl">
-          {t("experiences")}
-        </p>
-        <Tabs
-          defaultValue="globalsys"
-          orientation="vertical"
-          className="flex flex-col md:flex-row gap-4 w-full"
-        >
-          <TabsList className="flex flex-wrap md:flex-col items-start md:space-y-2 w-full md:w-fit h-fit">
-            {experiences.map((item) => {
-              return (
-                <TabsTrigger
-                  key={item.key}
-                  value={item.key}
-                  className="w-full justify-between min-w-44"
-                >
-                  <span className="flex flex-row gap-1 items-center w-full mr-3">
-                    {item.company.name}
-                  </span>
-                  {item.active && (
-                    <span className="mx-1 inline-block h-3 w-3 rounded-full bg-green-300" />
-                  )}
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
-          {experiences.map((item) => (
-            <TabsContent
-              key={item.key}
-              value={item.key}
-              className="bg-muted rounded-lg w-full mt-0 p-4"
-            >
-              <div className="flex flex-col p-2 gap-2">
-                <Link href={item.company.url} target="_blank">
-                  <p className="font-semibold text-2xl hover:underline underline-offset-4">
-                    {item.company.name}
-                  </p>
-                </Link>
-                <p className="font-normal text-base text-muted-foreground">
-                  {item.company.description}
-                </p>
-              </div>
+    <section id="experience" className="py-20 md:py-28 bg-muted/40 border-y">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <SectionHeading
+          eyebrow={t("experience_eyebrow")}
+          title={t("experience_title")}
+        />
 
-              <Timeline>
-                {item.positions.map((pos, i) => (
-                  <TimelineItem key={i}>
-                    <TimelineHeading className="font-semibold text-lg text-foreground">
-                      {pos.title}
-                    </TimelineHeading>
-                    <TimelineDot status={pos.active ? "done" : "default"} />
-                    <TimelineLine />
-                    <TimelineContent>
-                      <div className="flex flex-col gap-1">
-                        <p className="font-normal text-sm text-muted-foreground">
+        <ol className="space-y-6">
+          {experiences.map((exp) => (
+            <li key={exp.key}>
+              <Reveal>
+                <article className="grid gap-6 rounded-2xl border bg-card p-6 md:grid-cols-[220px_1fr] md:gap-10 md:p-8">
+                  <header>
+                    <a
+                      href={exp.company.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1 text-xl font-semibold tracking-tight hover:text-primary"
+                    >
+                      {exp.company.name}
+                      <ArrowUpRight className="size-4 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                    </a>
+                    <p className="mt-2 text-sm text-muted-foreground text-pretty">
+                      {exp.company.description}
+                    </p>
+                  </header>
+
+                  <ol className="relative space-y-8 border-l pl-6">
+                    {exp.positions.map((pos) => (
+                      <li key={pos.title} className="relative">
+                        <span
+                          aria-hidden
+                          className={
+                            pos.current
+                              ? "absolute -left-[31px] top-1.5 size-3 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"
+                              : "absolute -left-[31px] top-1.5 size-3 rounded-full border-2 border-muted-foreground/40 bg-card"
+                          }
+                        />
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <h3 className="font-medium text-lg">{pos.title}</h3>
+                          {pos.current && (
+                            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                              {t("experience_current")}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                           {pos.period}
                         </p>
-                        {pos.responsibilities.map((resp, index) => (
-                          <p
-                            className="font-normal text-base text-muted-foreground"
-                            key={index}
-                          >
-                            {resp}
-                          </p>
-                        ))}
-                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                          <p className="font-normal text-sm text-muted-foreground">
-                            {t("tech_used")}
-                          </p>
-                          <div className="flex flex-row flex-wrap gap-2">
-                            {pos.technologies.map((tech) => (
-                              <Link
-                                key={tech.name}
-                                href={tech.url}
-                                target="_blank"
-                              >
-                                {tech.icon}
-                              </Link>
-                            ))}
-                          </div>
+                        <ul className="mt-4 space-y-2 text-sm md:text-base text-muted-foreground">
+                          {pos.responsibilities.map((r) => (
+                            <li key={r} className="flex gap-3">
+                              <span
+                                aria-hidden
+                                className="mt-2.5 h-px w-3 shrink-0 bg-primary/60"
+                              />
+                              <span className="text-pretty">{r}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {pos.technologies.map((tech) => (
+                            <Tag key={tech}>{tech}</Tag>
+                          ))}
                         </div>
-                      </div>
-                    </TimelineContent>
-                  </TimelineItem>
-                ))}
-              </Timeline>
-            </TabsContent>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              </Reveal>
+            </li>
           ))}
-        </Tabs>
+        </ol>
       </div>
     </section>
   );

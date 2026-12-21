@@ -1,47 +1,47 @@
-import Link from "next/link";
-import { GitHubIcon } from "@/components/icons/github-icon";
-import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
-import { LinkedinIcon } from "@/components/icons/linkedin-icon";
-import { EmailIcon } from "@/components/icons/email-icon";
+"use client";
+import { ArrowUp } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { site } from "@/lib/site";
+import { socialLinks } from "@/components/sections/hero";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
-    <footer className="w-full bg-muted p-6 px-2 md:px-10 ">
-      <div className=" w-full flex flex-col md:flex-row justify-between gap-10">
-        <div className="flex flex-row gap-10 items-center justify-around md:justify-start">
-          <Link
-            href={"https://github.com/leomalini"}
-            target="_blank"
-            className="p-1 dark:hover:bg-white dark:hover:text-black hover:bg-black hover:text-white rounded-full transition-colors duration-300 text-secondary-foreground"
-          >
-            <GitHubIcon className="size-8" />
-          </Link>
-          <Link
-            href={"https://www.linkedin.com/in/leonardo-malini-coradini/"}
-            target="_blank"
-            className="p-1 dark:hover:bg-white dark:hover:text-blue-500 hover:bg-blue-500 hover:text-white rounded-full transition-colors duration-300 text-secondary-foreground"
-          >
-            <LinkedinIcon className="size-8" />
-          </Link>
-          <Link
-            href={"mailto:leomalini61@gmail.com"}
-            className="p-1 dark:hover:bg-white dark:hover:text-red-500 hover:bg-red-500 hover:text-white rounded-full transition-colors duration-300 text-secondary-foreground"
-          >
-            <EmailIcon className="size-8" />
-          </Link>
-          <Link
-            href={"https://api.whatsapp.com/send?phone=5527988830747"}
-            target="_blank"
-            className="p-1 dark:hover:bg-white dark:hover:text-green-500 hover:bg-green-500 hover:text-white rounded-full transition-colors duration-300 text-secondary-foreground"
-          >
-            <WhatsappIcon className="size-8" />
-          </Link>
-        </div>
-        <div className="flex items-center justify-center">
-          <p className="text-sm text-secondary-foreground">
-            © 2025 Leonardo Malini Coradini
+    <footer className="border-t">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8">
+        <div>
+          <p className="font-semibold tracking-tight">{site.name}</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("footer_tagline")}
           </p>
         </div>
+
+        <div className="flex items-center gap-1">
+          {socialLinks.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("mailto") ? undefined : "_blank"}
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+            >
+              <Icon className="size-[18px]" />
+            </a>
+          ))}
+          <a
+            href="#top"
+            className="ml-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowUp className="size-4" />
+            {t("footer_back_top")}
+          </a>
+        </div>
+      </div>
+      <div className="mx-auto max-w-6xl px-5 pb-8 md:px-8 text-xs text-muted-foreground">
+        © {new Date().getFullYear()} {site.name}
       </div>
     </footer>
   );

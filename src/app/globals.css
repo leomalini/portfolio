@@ -4,96 +4,91 @@
 
 @layer base {
   :root {
-    --background: 210 50% 98%;
-    --foreground: 210 20% 10%;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 6%;
     --card: 0 0% 100%;
-    --card-foreground: 210 20% 10%;
+    --card-foreground: 240 10% 6%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 20% 10%;
-    --primary: 210 100% 50%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 50% 80%;
-    --secondary-foreground: 210 20% 10%;
-    --muted: 210 50% 95%;
-    --muted-foreground: 210 20% 50%;
-    --accent: 210 80% 60%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 100% 50%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 40%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 210 50% 90%;
-    --input: 210 50% 100%;
-    --ring: 210 100% 50%;
-    --chart-1: 210 100% 55%;
-    --chart-2: 210 80% 60%;
-    --chart-3: 0 100% 50%;
-    --chart-4: 60 100% 50%;
-    --chart-5: 30 100% 50%;
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-    --radius: 0.5rem;
+    --border: 240 6% 90%;
+    --input: 240 6% 88%;
+    --ring: 221 83% 53%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 210 20% 10%;
-    --foreground: 0 0% 100%;
-    --card: 210 30% 15%;
-    --card-foreground: 0 0% 100%;
-    --popover: 210 30% 15%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 210 100% 60%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 30% 30%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 210 20% 20%;
-    --muted-foreground: 210 50% 70%;
-    --accent: 210 80% 40%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 100% 40%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 210 30% 20%;
-    --input: 210 30% 15%;
-    --ring: 210 100% 60%;
-    --chart-1: 210 100% 70%;
-    --chart-2: 210 80% 80%;
-    --chart-3: 0 100% 60%;
-    --chart-4: 60 100% 60%;
-    --chart-5: 30 100% 60%;
-    --sidebar-background: 240 5.9% 10%;
-
-    --sidebar-foreground: 240 4.8% 95.9%;
-
-    --sidebar-primary: 224.3 76.3% 48%;
-
-    --sidebar-primary-foreground: 0 0% 100%;
-
-    --sidebar-accent: 240 3.7% 15.9%;
-
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-
-    --sidebar-border: 240 3.7% 15.9%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 62%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 5% 11%;
+    --muted-foreground: 240 5% 66%;
+    --accent: 240 5% 14%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5% 16%;
+    --input: 240 5% 20%;
+    --ring: 217 91% 62%;
   }
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--border) / 0.6) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-marquee {
+    animation: none;
   }
 }
