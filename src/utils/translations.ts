@@ -49,8 +49,8 @@ export const translations: Translations = {
     en: "Developing and maintaining APIs and services in C# and .NET, following architecture best practices.",
   },
   globalsys_responsibility_3: {
-    pt: "Integração com APIs GraphQL para produtos, pedidos e pagamentos.",
-    en: "Integrating GraphQL APIs for products, orders and payments.",
+    pt: "Integrações com APIs GraphQL e REST para produtos, pedidos e pagamentos.",
+    en: "GraphQL and REST API integrations for products, orders and payments.",
   },
   globalsys_responsibility_4: {
     pt: "Migração de módulos para TypeScript, ganhando escalabilidade e segurança de tipos.",
@@ -201,33 +201,65 @@ export const translations: Translations = {
   footer_back_top: { pt: "Voltar ao topo", en: "Back to top" },
 
   // ===== Conteúdo renovado =====
+  bocarosa_title: { pt: "Boca Rosa · Dashboard de métricas", en: "Boca Rosa · Metrics dashboard" },
+  bocarosa_description: {
+    pt: "Dashboard de métricas internas para a Boca Rosa, uma das maiores marcas de beleza do Brasil. Integra dados de diferentes fontes em painéis visuais, para o time acompanhar indicadores e tomar decisões com base em dados.",
+    en: "Internal metrics dashboard for Boca Rosa, one of Brazil's largest beauty brands. It brings data from different sources into visual panels so the team can track KPIs and make data-driven decisions.",
+  },
+  bocarosa_feature_1: { pt: "Integração de dados", en: "Data integration" },
+  bocarosa_feature_2: { pt: "KPIs e indicadores", en: "KPIs and metrics" },
+  bocarosa_feature_3: { pt: "Gráficos interativos", en: "Interactive charts" },
+  bocarosa_feature_4: { pt: "Filtros por período", en: "Date range filters" },
+  bocarosa_mock_title: { pt: "Visão geral", en: "Overview" },
+  bocarosa_mock_note: { pt: "Dados ilustrativos", en: "Illustrative data" },
+  bocarosa_kpi_1: { pt: "Receita", en: "Revenue" },
+  bocarosa_kpi_2: { pt: "Pedidos", en: "Orders" },
+  bocarosa_kpi_3: { pt: "Conversão", en: "Conversion" },
+  bocarosa_internal: { pt: "Projeto interno", en: "Internal project" },
+  resume_download: { pt: "Baixar currículo", en: "Download résumé" },
+  globalsys_responsibility_7: {
+    pt: "Dashboard de métricas internas para a Boca Rosa, integrando dados de diferentes fontes em painéis com KPIs e gráficos interativos.",
+    en: "Internal metrics dashboard for Boca Rosa, integrating data from multiple sources into panels with KPIs and interactive charts.",
+  },
   outcomes_title: { pt: "O que seu negócio ganha", en: "What your business gets" },
   outcomes_subtitle: { pt: "Soluções sob medida, do início ao fim", en: "Tailored solutions, start to finish" },
   outcome_1_title: { pt: "Atendimento 24h com IA", en: "24/7 AI support" },
   outcome_1_desc: { pt: "Responde clientes no WhatsApp a qualquer hora", en: "Answers customers on WhatsApp at any time" },
   outcome_2_title: { pt: "Site rápido e profissional", en: "Fast, professional website" },
   outcome_2_desc: { pt: "Feito para ser encontrado e gerar contatos", en: "Built to be found and bring in leads" },
-  outcome_3_title: { pt: "Clientes organizados", en: "Organized customers" },
-  outcome_3_desc: { pt: "Um CRM com tudo em um só lugar", en: "A CRM with everything in one place" },
+  outcome_3_title: { pt: "Sistemas integrados", en: "Connected systems" },
+  outcome_3_desc: { pt: "CRM, dados e ferramentas conversando entre si", en: "CRM, data and tools talking to each other" },
   outcome_4_title: { pt: "Cobranças automáticas", en: "Automatic billing" },
   outcome_4_desc: { pt: "Links de pagamento e lembretes sem esforço", en: "Payment links and reminders, effortlessly" },
   flamengo_title: { pt: "Flamengo · Hub Digital", en: "Flamengo · Digital Hub" },
   flamengo_desc: {
-    pt: "Hub digital do Clube de Regatas do Flamengo. Atuo no desenvolvimento web do site oficial e no CMS que a equipe do clube usa para publicar e gerenciar conteúdo para milhões de torcedores.",
-    en: "Clube de Regatas do Flamengo's digital hub. I work on web development for the official website and on the CMS the club's team uses to publish and manage content for millions of fans.",
+    pt: "Hub digital do Clube de Regatas do Flamengo. Atuei no desenvolvimento web do site oficial e no CMS que a equipe do clube usa para publicar e gerenciar conteúdo para milhões de torcedores.",
+    en: "Clube de Regatas do Flamengo's digital hub. I worked on web development for the official website and on the CMS the club's team uses to publish and manage content for millions of fans.",
   },
   hero_badge: {
     pt: "Desenvolvedor Full Stack",
     en: "Full Stack Developer",
   },
   hero_build: { pt: "Eu construo", en: "I build" },
-  hero_word_1: { pt: "automações com IA", en: "AI automations" },
-  hero_word_2: { pt: "sites que convertem", en: "websites that convert" },
-  hero_word_3: { pt: "CRMs sob medida", en: "custom CRMs" },
-  hero_word_4: { pt: "sistemas web completos", en: "complete web systems" },
+  hero_word_1: {
+    pt: "automações com IA",
+    en: "AI automations",
+  },
+  hero_word_2: {
+    pt: "agentes de IA no WhatsApp",
+    en: "AI agents on WhatsApp",
+  },
+  hero_word_3: {
+    pt: "integrações entre sistemas",
+    en: "system integrations",
+  },
+  hero_word_4: {
+    pt: "CRMs e dashboards",
+    en: "CRMs and dashboards",
+  },
   hero_headline: {
-    pt: "Crio sites, sistemas e automações que ajudam empresas a vender mais e perder menos tempo com tarefas repetitivas. Do atendimento no WhatsApp com inteligência artificial ao controle de clientes e pagamentos.",
-    en: "I build websites, systems and automations that help businesses sell more and spend less time on repetitive tasks. From AI-powered WhatsApp support to managing customers and payments.",
+    pt: "Desenvolvo automações com IA, integrações, sites e sistemas que ajudam empresas a vender mais e eliminar tarefas manuais. Do atendimento no WhatsApp com agentes de IA à integração de clientes, dados e pagamentos.",
+    en: "I build AI automations, integrations, websites and systems that help businesses sell more and get rid of manual work. From AI agents answering on WhatsApp to connecting customers, data and payments.",
   },
   hero_cta_services: { pt: "Ver serviços", en: "See services" },
 
@@ -236,12 +268,12 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Sou desenvolvedor Full Stack há mais de três anos. Na prática, isso significa que cuido de um produto digital por inteiro: da tela que o cliente vê e usa até o sistema que funciona por trás, guardando informações, processando pedidos e conversando com outras ferramentas.",
-    en: "I've been a Full Stack developer for more than three years. In practice, that means I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and talking to other tools.",
+    pt: "Estou na tecnologia há mais de seis anos e hoje atuo como desenvolvedor Full Stack. Na prática, cuido de um produto digital por inteiro: da tela que o cliente vê e usa até o sistema que funciona por trás, guardando informações, processando pedidos e se integrando com outras ferramentas.",
+    en: "I've been in tech for more than six years and today I work as a Full Stack developer. In practice, I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and integrating with other tools.",
   },
   about_p2: {
-    pt: "Trabalho em plataformas de grandes marcas, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, que funcionam bem tanto para quem compra quanto para quem administra.",
-    en: "I work on platforms for major brands, where every detail matters: a slow page or a confusing checkout means a lost customer. That's why I focus on fast, stable and easy-to-use systems that work well both for buyers and for the people running the business.",
+    pt: "Já atuei em plataformas de marcas como Flamengo, Boca Rosa, Águia Branca e Braveo, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, para quem compra e para quem administra.",
+    en: "I've worked on platforms for brands like Flamengo, Boca Rosa, Águia Branca and Braveo, where every detail matters: a slow page or a confusing checkout means a lost customer. That's why I focus on fast, stable, easy-to-use systems, for buyers and for the people running the business.",
   },
 
 
@@ -255,33 +287,33 @@ export const translations: Translations = {
     en: "How I can help your business",
   },
   services_subtitle: {
-    pt: "Soluções sob medida para automatizar processos, atrair clientes e organizar a operação.",
-    en: "Tailored solutions to automate processes, attract customers and organize your operation.",
+    pt: "Automação, integração e inteligência artificial para reduzir tarefas manuais, atrair clientes e organizar a operação.",
+    en: "Automation, integration and AI to cut manual work, attract customers and organize your operation.",
   },
-  service_ai_title: { pt: "Automação com IA", en: "AI automation" },
+  service_ai_title: { pt: "Automação e agentes de IA", en: "Automation and AI agents" },
   service_ai_desc: {
-    pt: "Assistentes que atendem, tiram dúvidas, qualificam leads e agendam pelo WhatsApp, integrados ao seu sistema.",
-    en: "Assistants that answer questions, qualify leads and book appointments on WhatsApp, connected to your systems.",
+    pt: "Agentes de IA que atendem, tiram dúvidas, qualificam leads e agendam pelo WhatsApp, além de automações que tiram tarefas repetitivas do seu time.",
+    en: "AI agents that answer questions, qualify leads and book appointments on WhatsApp, plus automations that take repetitive work off your team.",
   },
-  service_ai_tags: { pt: "WhatsApp · IA · Chatbots", en: "WhatsApp · AI · Chatbots" },
+  service_ai_tags: { pt: "Agentes de IA · WhatsApp · LLMs", en: "AI agents · WhatsApp · LLMs" },
   service_sites_title: { pt: "Sites e landing pages", en: "Websites and landing pages" },
   service_sites_desc: {
     pt: "Sites institucionais e páginas de venda rápidas, responsivas e otimizadas para aparecer no Google.",
     en: "Business websites and sales pages that are fast, responsive and optimized to rank on Google.",
   },
   service_sites_tags: { pt: "Next.js · SEO · Performance", en: "Next.js · SEO · Performance" },
-  service_crm_title: { pt: "CRMs e sistemas sob medida", en: "CRMs and custom systems" },
+  service_crm_title: { pt: "CRMs, dashboards e sistemas", en: "CRMs, dashboards and systems" },
   service_crm_desc: {
-    pt: "Organize clientes, vendas e processos em um sistema feito para o seu fluxo, sem planilhas espalhadas.",
-    en: "Organize customers, sales and processes in a system built for your workflow, not scattered spreadsheets.",
+    pt: "Clientes, vendas e indicadores em um sistema feito para o seu fluxo, com dashboards para decidir com dados, sem planilhas espalhadas.",
+    en: "Customers, sales and metrics in a system built for your workflow, with dashboards for data-driven decisions instead of scattered spreadsheets.",
   },
   service_crm_tags: { pt: "Painéis · Relatórios · Acesso por perfil", en: "Dashboards · Reports · Roles" },
-  service_pay_title: { pt: "Integrações e pagamentos", en: "Integrations and payments" },
+  service_pay_title: { pt: "Integrações e automação de processos", en: "Integrations and process automation" },
   service_pay_desc: {
-    pt: "Cobranças automáticas, links de pagamento e integração entre as ferramentas que você já usa.",
-    en: "Automatic billing, payment links and integration between the tools you already use.",
+    pt: "Conecto as ferramentas que você já usa via APIs e webhooks: cobranças automáticas, links de pagamento, sincronização de dados e fluxos sem trabalho manual.",
+    en: "I connect the tools you already use through APIs and webhooks: automatic billing, payment links, data sync and workflows with no manual work.",
   },
-  service_pay_tags: { pt: "InfinitePay · APIs · Webhooks", en: "InfinitePay · APIs · Webhooks" },
+  service_pay_tags: { pt: "APIs · Webhooks · Pagamentos", en: "APIs · Webhooks · Payments" },
   process_title: { pt: "Como funciona", en: "How it works" },
   process_1: { pt: "Conversa", en: "Discovery" },
   process_1_desc: {
@@ -306,22 +338,22 @@ export const translations: Translations = {
 
   // Projetos
   projects_subtitle: {
-    pt: "Produtos em que trabalhei na Globalsys, projetos próprios e trabalhos para clientes.",
-    en: "Products I worked on at Globalsys, my own projects and client work.",
+    pt: "Produtos próprios e plataformas de grandes marcas em que atuei.",
+    en: "My own products and platforms for major brands I've worked on.",
   },
-  projects_work: { pt: "Na Globalsys", en: "At Globalsys" },
+  projects_work: { pt: "Grandes marcas em que atuei", en: "Major brands I've worked with" },
   projects_visit: { pt: "Visitar site", en: "Visit website" },
   projects_more: { pt: "Outros projetos", en: "More projects" },
   project_role: { pt: "Minha atuação", en: "My role" },
   aguia_title: { pt: "Águia Branca Seminovos", en: "Águia Branca Seminovos" },
   aguia_desc: {
-    pt: "Plataforma de venda de veículos seminovos do Grupo Águia Branca. Atuo no desenvolvimento da experiência de busca e compra, do front ao back.",
-    en: "Used-car sales platform from Grupo Águia Branca. I work on the search and buying experience, from frontend to backend.",
+    pt: "Plataforma de venda de veículos seminovos do Grupo Águia Branca. Atuei no desenvolvimento da experiência de busca e compra, do front ao back.",
+    en: "Used-car sales platform from Grupo Águia Branca. I worked on the search and buying experience, from frontend to backend.",
   },
   braveo_title: { pt: "Braveo Marketplace", en: "Braveo Marketplace" },
   braveo_desc: {
-    pt: "Marketplace completo com catálogo, pedidos e pagamentos. Trabalhei no frontend e no backend, em APIs GraphQL, na migração para TypeScript e em performance.",
-    en: "Full marketplace with catalog, orders and payments. I worked on frontend and backend, GraphQL APIs, the TypeScript migration and performance.",
+    pt: "Marketplace completo com catálogo, pedidos e pagamentos. Atuei no frontend e no backend, em integrações via APIs GraphQL, na migração para TypeScript e em performance.",
+    en: "Full marketplace with catalog, orders and payments. I worked on frontend and backend, GraphQL API integrations, the TypeScript migration and performance.",
   },
 
   // Contato
@@ -392,8 +424,8 @@ export const translations: Translations = {
   widget_open: { pt: "Abrir contato", en: "Open contact" },
   widget_close: { pt: "Fechar contato", en: "Close contact" },
   about_p3: {
-    pt: "Também desenvolvo soluções com inteligência artificial e automação. Um exemplo é o AdvTool, sistema para escritórios de advocacia que organiza processos, clientes, agenda e finanças em um só lugar, com um assistente que atende os clientes pelo WhatsApp.",
-    en: "I also build solutions with artificial intelligence and automation. One example is AdvTool, a system for law firms that brings cases, clients, calendar and finances together in one place, with an assistant that answers clients on WhatsApp.",
+    pt: "Também desenvolvo soluções de automação, integração e inteligência artificial: agentes de IA que atendem pelo WhatsApp, integrações via API entre sistemas e fluxos que eliminam trabalho repetitivo. Um exemplo é o AdvTool, plataforma para escritórios de advocacia que reúne processos, clientes, agenda e finanças, com um assistente de IA integrado.",
+    en: "I also build automation, integration and AI solutions: AI agents that answer on WhatsApp, API integrations between systems and workflows that remove repetitive work. One example is AdvTool, a platform for law firms that brings cases, clients, calendar and finances together, with a built-in AI assistant.",
   },
   advtool_feature_5: {
     pt: "Dashboards e indicadores",

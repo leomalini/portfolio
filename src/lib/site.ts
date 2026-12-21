@@ -6,6 +6,10 @@ export const site = {
   whatsappNumber: "5527988830747",
   linkedin: "https://www.linkedin.com/in/leonardo-malini-coradini/",
   github: "https://github.com/leomalini",
+  resume: {
+    pt: "/curriculo-leonardo-coradini.pdf",
+    en: "/resume-leonardo-coradini-en.pdf",
+  },
 } as const;
 
 export const whatsappLink = (text?: string) =>

@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, CalendarRange, Database, LineChart, Bot, CalendarDays, Car, Check, CreditCard, Scale, ShoppingBag, Trophy, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { SpotlightCard } from "@/components/spotlight-card";
 import { Reveal } from "@/components/reveal";
 import { Tag } from "@/components/tag";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
+import { DashboardDemo } from "@/components/dashboard-demo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/utils/projects";
 import { cn } from "@/lib/utils";
@@ -132,6 +133,51 @@ const FeaturedProject = () => {
   );
 };
 
+const BocaRosaProject = () => {
+  const { t } = useLanguage();
+  const features = [
+    { icon: Database, label: t("bocarosa_feature_1") },
+    { icon: BarChart3, label: t("bocarosa_feature_2") },
+    { icon: LineChart, label: t("bocarosa_feature_3") },
+    { icon: CalendarRange, label: t("bocarosa_feature_4") },
+  ];
+
+  return (
+    <article className="relative grid overflow-hidden rounded-3xl border bg-card lg:grid-cols-2">
+      <div className="relative order-last flex min-h-[340px] items-center justify-center overflow-hidden border-t bg-gradient-to-br from-pink-500/15 via-rose-400/10 to-amber-300/10 p-6 sm:p-10 lg:order-first lg:border-r lg:border-t-0">
+        <div aria-hidden className="absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(circle_at_center,black,transparent_75%)]" />
+        <div aria-hidden className="relative flex w-full justify-center">
+          <DashboardDemo />
+        </div>
+      </div>
+      <div className="flex flex-col justify-center p-6 sm:p-10">
+        <div className="flex flex-wrap gap-2">
+          <span className="w-fit rounded-full bg-pink-500/10 px-3 py-1 text-xs font-medium text-pink-600 dark:text-pink-400">
+            {t("project_featured")}
+          </span>
+          <span className="w-fit rounded-full border px-3 py-1 text-xs text-muted-foreground">
+            {t("bocarosa_internal")}
+          </span>
+        </div>
+        <h3 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight">
+          {t("bocarosa_title")}
+        </h3>
+        <p className="mt-3 text-muted-foreground text-pretty">{t("bocarosa_description")}</p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {features.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-3 text-sm">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary">
+                <Icon className="size-4 text-pink-500" />
+              </span>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+};
+
 const WorkProjects = () => {
   const { t } = useLanguage();
   const items = [
@@ -171,9 +217,6 @@ const WorkProjects = () => {
               <div className="flex items-center justify-between">
                 <span className="grid size-12 place-items-center rounded-2xl border bg-background shadow-sm transition-transform duration-300 group-hover/spot:scale-110">
                   <Icon className={`size-6 ${iconColor}`} />
-                </span>
-                <span className="rounded-full border bg-background/80 px-2.5 py-1 text-xs text-muted-foreground">
-                  Globalsys
                 </span>
               </div>
               <h3 className="mt-6 text-xl font-semibold tracking-tight">
@@ -219,6 +262,10 @@ export const Projects = () => {
 
         <Reveal>
           <FeaturedProject />
+        </Reveal>
+
+        <Reveal className="mt-8">
+          <BocaRosaProject />
         </Reveal>
 
         <Reveal className="mt-16 mb-6">

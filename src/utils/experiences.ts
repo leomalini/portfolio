@@ -30,7 +30,7 @@ export const useExperiences = (): Experience[] => {
           current: true,
           title: t("globalsys_position"),
           period: t("globalsys_period"),
-          responsibilities: [1, 2, 3, 4, 5, 6].map((n) =>
+          responsibilities: [1, 2, 3, 4, 5, 6, 7].map((n) =>
             t(`globalsys_responsibility_${n}`)
           ),
           technologies: [

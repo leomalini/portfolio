@@ -1,5 +1,7 @@
 "use client";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { site } from "@/lib/site";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { Tag } from "@/components/tag";
@@ -8,7 +10,7 @@ import { useExperiences } from "@/utils/experiences";
 
 export const Experiences = () => {
   const experiences = useExperiences();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section id="experience" className="py-20 md:py-28 bg-muted/40 border-y">
@@ -17,6 +19,14 @@ export const Experiences = () => {
           eyebrow={t("experience_eyebrow")}
           title={t("experience_title")}
         />
+        <Reveal className="-mt-4 mb-8">
+          <Button asChild variant="outline" className="rounded-full">
+            <a href={site.resume[language]} download>
+              <Download />
+              {t("resume_download")}
+            </a>
+          </Button>
+        </Reveal>
 
         <ol className="space-y-6">
           {experiences.map((exp) => (

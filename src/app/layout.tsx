@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Leonardo Malini Coradini, desenvolvedor Full Stack (React, Next.js, TypeScript, C# e .NET). Automação com IA, sites, CRMs e sistemas sob medida. Veja projetos, experiência e entre em contato.";
+  "Leonardo Malini Coradini, desenvolvedor Full Stack. Automação com IA, agentes de IA no WhatsApp, integrações entre sistemas, sites, CRMs e dashboards sob medida. Veja projetos, experiência e baixe o currículo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -34,6 +34,13 @@ export const metadata: Metadata = {
     "Leonardo Malini Coradini",
     "Desenvolvedor Full Stack",
     "Full Stack Developer",
+    "Automação com IA",
+    "Agentes de IA",
+    "Automação de processos",
+    "Integração de sistemas",
+    "Automação WhatsApp",
+    "CRM sob medida",
+    "Dashboards",
     "React",
     "Next.js",
     "TypeScript",
