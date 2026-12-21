@@ -268,8 +268,8 @@ export const translations: Translations = {
     en: "Who I am",
   },
   about_p1: {
-    pt: "Estou na tecnologia há mais de seis anos e hoje atuo como desenvolvedor Full Stack. Na prática, cuido de um produto digital por inteiro: da tela que o cliente vê e usa até o sistema que funciona por trás, guardando informações, processando pedidos e se integrando com outras ferramentas.",
-    en: "I've been in tech for more than six years and today I work as a Full Stack developer. In practice, I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and integrating with other tools.",
+    pt: "Sou desenvolvedor Full Stack, com mais de seis anos de experiência em tecnologia. Na prática, cuido de um produto digital por inteiro: da tela que o cliente vê e usa até o sistema que funciona por trás, guardando informações, processando pedidos e se integrando com outras ferramentas.",
+    en: "I'm a Full Stack developer with more than six years of experience in tech. In practice, I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and integrating with other tools.",
   },
   about_p2: {
     pt: "Já atuei em plataformas de marcas como Flamengo, Boca Rosa, Águia Branca e Braveo, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, para quem compra e para quem administra.",
