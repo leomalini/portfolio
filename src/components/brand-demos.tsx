@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Car, Check, Eye, FileText, Image as ImageIcon, Plus, Search, ShoppingBag, ShoppingCart, SlidersHorizontal } from "lucide-react";
+import { Car, Check, Cookie, Droplet, Eye, FileText, Image as ImageIcon, Lightbulb, Palette, Plus, Search, ShoppingCart, SlidersHorizontal } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 
@@ -137,10 +137,10 @@ export const CmsDemo = () => {
 export const ShopDemo = () => {
   const { t } = useLanguage();
   const products = [
-    { name: t("braveo_mock_p1"), price: "R$ 189,90", hue: "from-violet-500/30 to-fuchsia-400/20" },
-    { name: t("braveo_mock_p2"), price: "R$ 249,90", hue: "from-indigo-500/30 to-violet-400/20" },
-    { name: t("braveo_mock_p3"), price: "R$ 129,90", hue: "from-fuchsia-500/30 to-pink-400/20" },
-    { name: t("braveo_mock_p4"), price: "R$ 99,90", hue: "from-purple-500/30 to-indigo-400/20" },
+    { name: t("braveo_mock_p1"), pack: 12, price: "R$ 118,80", icon: Droplet, hue: "from-violet-500/30 to-fuchsia-400/20" },
+    { name: t("braveo_mock_p2"), pack: 12, price: "R$ 154,80", icon: Palette, hue: "from-indigo-500/30 to-violet-400/20" },
+    { name: t("braveo_mock_p3"), pack: 20, price: "R$ 89,00", icon: Cookie, hue: "from-fuchsia-500/30 to-pink-400/20" },
+    { name: t("braveo_mock_p4"), pack: 10, price: "R$ 149,90", icon: Lightbulb, hue: "from-purple-500/30 to-indigo-400/20" },
   ];
   const { ref, i } = useTicker(products.length + 1, 1300);
   const inCart = Math.min(i, products.length);
@@ -162,9 +162,12 @@ export const ShopDemo = () => {
           return (
             <div key={p.name} className="rounded-xl border p-2">
               <div className={cn("grid h-16 place-items-center rounded-lg bg-gradient-to-br", p.hue)}>
-                <ShoppingBag className="size-6 text-violet-700/70 dark:text-violet-300/80" />
+                <p.icon className="size-6 text-violet-700/70 dark:text-violet-300/80" />
               </div>
               <p className="mt-2 truncate text-xs font-medium">{p.name}</p>
+              <p className="truncate text-[10px] text-muted-foreground">
+                {t("braveo_mock_pack").replace("{n}", String(p.pack))}
+              </p>
               <div className="mt-1 flex items-center justify-between">
                 <span className="text-xs font-semibold tabular-nums">{p.price}</span>
                 <span

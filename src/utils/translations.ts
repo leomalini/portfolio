@@ -365,18 +365,19 @@ export const translations: Translations = {
   },
   braveo_title: { pt: "Braveo Marketplace", en: "Braveo Marketplace" },
   braveo_desc: {
-    pt: "Marketplace completo com catálogo, carrinho, pedidos e pagamentos. Atuei no frontend com React, Next.js e Tailwind CSS, integrando APIs GraphQL e cuidando da experiência de compra e da performance.",
-    en: "Full marketplace with catalog, cart, orders and payments. I worked on the frontend with React, Next.js and Tailwind CSS, integrating GraphQL APIs and owning the shopping experience and performance.",
+    pt: "Marketplace B2B de distribuição para o varejo: lojistas compram higiene, beleza, limpeza, alimentos e utilidades, com preços e disponibilidade por região. Atuei no frontend com React, Next.js e Tailwind CSS, integrando APIs GraphQL e cuidando da experiência de compra e da performance.",
+    en: "B2B distribution marketplace for retailers: shop owners buy personal care, beauty, cleaning, food and household goods, with region-based pricing and availability. I worked on the frontend with React, Next.js and Tailwind CSS, integrating GraphQL APIs and owning the shopping experience and performance.",
   },
-  braveo_feature_1: { pt: "Catálogo e vitrine de produtos", en: "Product catalog and storefront" },
-  braveo_feature_2: { pt: "Carrinho e checkout", en: "Cart and checkout" },
+  braveo_feature_1: { pt: "Catálogo com busca por nome, EAN ou SKU", en: "Catalog search by name, EAN or SKU" },
+  braveo_feature_2: { pt: "Carrinho e checkout com Pix, boleto e cartão", en: "Cart and checkout with Pix, boleto and card" },
   braveo_feature_3: { pt: "Integração com APIs GraphQL", en: "GraphQL API integration" },
   braveo_feature_4: { pt: "Performance e responsividade", en: "Performance and responsiveness" },
   braveo_mock_title: { pt: "Novidades", en: "New arrivals" },
-  braveo_mock_p1: { pt: "Tênis esportivo", en: "Sports sneakers" },
-  braveo_mock_p2: { pt: "Jaqueta corta-vento", en: "Windbreaker jacket" },
-  braveo_mock_p3: { pt: "Mochila urbana", en: "Urban backpack" },
-  braveo_mock_p4: { pt: "Boné aba curva", en: "Curved-brim cap" },
+  braveo_mock_p1: { pt: "Creme de pentear 300ml", en: "Leave-in hair cream 300ml" },
+  braveo_mock_p2: { pt: "Coloração permanente 7.0", en: "Permanent hair color 7.0" },
+  braveo_mock_p3: { pt: "Biscoito água e sal 350g", en: "Water crackers 350g" },
+  braveo_mock_p4: { pt: "Lâmpada tubular T5 28w", en: "T5 tube lamp 28w" },
+  braveo_mock_pack: { pt: "cx c/ {n} un.", en: "box of {n}" },
 
   // Contato
   contact_title: {
