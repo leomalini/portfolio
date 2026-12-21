@@ -31,7 +31,7 @@ export const RotatingWords = ({
           animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
           exit={{ y: "-60%", opacity: 0, filter: "blur(6px)" }}
           transition={{ duration: 0.45, ease: "easeOut" }}
-          className="col-start-1 row-start-1 whitespace-nowrap bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent"
+          className="col-start-1 row-start-1 whitespace-nowrap pb-[0.15em] -mb-[0.15em] bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent"
         >
           {words[i]}
         </motion.span>
