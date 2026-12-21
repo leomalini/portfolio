@@ -32,7 +32,7 @@ const data = {
         bullets: [
           "Desenvolvimento web e de CMS para o Flamengo: páginas do site oficial e plataforma de gestão de conteúdo usada pela equipe do clube.",
           "Dashboard de métricas internas para a Boca Rosa, integrando dados de diferentes fontes em painéis com KPIs e gráficos interativos.",
-          "Construção do marketplace Braveo no frontend e no backend, com foco na experiência do usuário e no fluxo de compra.",
+          "Frontend do marketplace Braveo com React, Next.js, Tailwind CSS e GraphQL, com foco na experiência do usuário e no fluxo de compra.",
           "Desenvolvimento da experiência de busca e compra da plataforma Águia Branca Seminovos.",
           "APIs e serviços em C# e .NET; integrações com APIs GraphQL e REST para produtos, pedidos e pagamentos.",
           "Migração de módulos para TypeScript e otimização de performance de carregamento e renderização.",
@@ -79,7 +79,7 @@ const data = {
         bullets: [
           "Web and CMS development for Flamengo: official website pages and the content management platform used by the club's team.",
           "Internal metrics dashboard for Boca Rosa, integrating data from multiple sources into panels with KPIs and interactive charts.",
-          "Built the Braveo marketplace across frontend and backend, focused on user experience and the purchase flow.",
+          "Built the Braveo marketplace frontend with React, Next.js, Tailwind CSS and GraphQL, focused on user experience and the purchase flow.",
           "Developed the search and buying experience for the Águia Branca Seminovos platform.",
           "APIs and services in C# and .NET; GraphQL and REST API integrations for products, orders and payments.",
           "Migrated modules to TypeScript and optimized loading and rendering performance.",

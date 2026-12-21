@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
-import { Car, Check, Eye, FileText, Image as ImageIcon, Search, SlidersHorizontal } from "lucide-react";
+import { Car, Check, Eye, FileText, Image as ImageIcon, Plus, Search, ShoppingBag, ShoppingCart, SlidersHorizontal } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/utils";
 
@@ -129,6 +129,58 @@ export const CmsDemo = () => {
         })}
       </ul>
       <p className="px-4 pb-3 text-right text-[10px] text-muted-foreground">{t("mock_illustrative")}</p>
+    </div>
+  );
+};
+
+/** Mock de vitrine com carrinho (dados ilustrativos). */
+export const ShopDemo = () => {
+  const { t } = useLanguage();
+  const products = [
+    { name: t("braveo_mock_p1"), price: "R$ 189,90", hue: "from-violet-500/30 to-fuchsia-400/20" },
+    { name: t("braveo_mock_p2"), price: "R$ 249,90", hue: "from-indigo-500/30 to-violet-400/20" },
+    { name: t("braveo_mock_p3"), price: "R$ 129,90", hue: "from-fuchsia-500/30 to-pink-400/20" },
+    { name: t("braveo_mock_p4"), price: "R$ 99,90", hue: "from-purple-500/30 to-indigo-400/20" },
+  ];
+  const { ref, i } = useTicker(products.length + 1, 1300);
+  const inCart = Math.min(i, products.length);
+
+  return (
+    <div ref={ref} className="w-full max-w-[420px] rounded-2xl border bg-background/95 p-4 shadow-2xl backdrop-blur">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium">{t("braveo_mock_title")}</span>
+        <span className="relative inline-flex items-center gap-1.5 rounded-full bg-violet-600 px-2.5 py-1 text-[11px] font-medium text-white">
+          <ShoppingCart className="size-3.5" />
+          <motion.span key={inCart} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="tabular-nums">
+            {inCart}
+          </motion.span>
+        </span>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {products.map((p, n) => {
+          const added = n < inCart;
+          return (
+            <div key={p.name} className="rounded-xl border p-2">
+              <div className={cn("grid h-16 place-items-center rounded-lg bg-gradient-to-br", p.hue)}>
+                <ShoppingBag className="size-6 text-violet-700/70 dark:text-violet-300/80" />
+              </div>
+              <p className="mt-2 truncate text-xs font-medium">{p.name}</p>
+              <div className="mt-1 flex items-center justify-between">
+                <span className="text-xs font-semibold tabular-nums">{p.price}</span>
+                <span
+                  className={cn(
+                    "grid size-5 place-items-center rounded-full text-white transition-colors duration-300",
+                    added ? "bg-emerald-500" : "bg-violet-600"
+                  )}
+                >
+                  {added ? <Check className="size-3" /> : <Plus className="size-3" />}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-2 text-right text-[10px] text-muted-foreground">{t("mock_illustrative")}</p>
     </div>
   );
 };

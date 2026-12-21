@@ -41,8 +41,8 @@ export const translations: Translations = {
   },
   globalsys_period: { pt: "Set 2025 – Atual", en: "Sep 2025 – Present" },
   globalsys_responsibility_1: {
-    pt: "Construção de um marketplace completo, no frontend e no backend, com foco na experiência do usuário e no fluxo de compra.",
-    en: "Building a complete marketplace across frontend and backend, focused on user experience and the purchase flow.",
+    pt: "Desenvolvimento do frontend de um marketplace completo com React, Next.js e GraphQL, com foco na experiência do usuário e no fluxo de compra.",
+    en: "Building the frontend of a complete marketplace with React, Next.js and GraphQL, focused on user experience and the purchase flow.",
   },
   globalsys_responsibility_2: {
     pt: "Desenvolvimento e manutenção de APIs e serviços em C# e .NET, seguindo boas práticas de arquitetura.",
@@ -355,7 +355,6 @@ export const translations: Translations = {
     pt: "Produtos próprios e projetos para grandes marcas.",
     en: "My own products and projects for major brands.",
   },
-  projects_work: { pt: "Também atuei em", en: "I've also worked on" },
   projects_visit: { pt: "Visitar site", en: "Visit website" },
   projects_more: { pt: "Outros projetos", en: "More projects" },
   project_role: { pt: "Minha atuação", en: "My role" },
@@ -366,9 +365,18 @@ export const translations: Translations = {
   },
   braveo_title: { pt: "Braveo Marketplace", en: "Braveo Marketplace" },
   braveo_desc: {
-    pt: "Marketplace completo com catálogo, pedidos e pagamentos. Atuei no frontend e no backend, em integrações via APIs GraphQL, na migração para TypeScript e em performance.",
-    en: "Full marketplace with catalog, orders and payments. I worked on frontend and backend, GraphQL API integrations, the TypeScript migration and performance.",
+    pt: "Marketplace completo com catálogo, carrinho, pedidos e pagamentos. Atuei no frontend com React, Next.js e Tailwind CSS, integrando APIs GraphQL e cuidando da experiência de compra e da performance.",
+    en: "Full marketplace with catalog, cart, orders and payments. I worked on the frontend with React, Next.js and Tailwind CSS, integrating GraphQL APIs and owning the shopping experience and performance.",
   },
+  braveo_feature_1: { pt: "Catálogo e vitrine de produtos", en: "Product catalog and storefront" },
+  braveo_feature_2: { pt: "Carrinho e checkout", en: "Cart and checkout" },
+  braveo_feature_3: { pt: "Integração com APIs GraphQL", en: "GraphQL API integration" },
+  braveo_feature_4: { pt: "Performance e responsividade", en: "Performance and responsiveness" },
+  braveo_mock_title: { pt: "Novidades", en: "New arrivals" },
+  braveo_mock_p1: { pt: "Tênis esportivo", en: "Sports sneakers" },
+  braveo_mock_p2: { pt: "Jaqueta corta-vento", en: "Windbreaker jacket" },
+  braveo_mock_p3: { pt: "Mochila urbana", en: "Urban backpack" },
+  braveo_mock_p4: { pt: "Boné aba curva", en: "Curved-brim cap" },
 
   // Contato
   contact_title: {

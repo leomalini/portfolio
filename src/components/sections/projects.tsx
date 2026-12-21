@@ -4,12 +4,11 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { ArrowUpRight, BarChart3, CalendarRange, Database, LineChart, Bot, CalendarDays, Car, Check, CreditCard, FileText, Gauge, Globe, type LucideIcon, Scale, Search, ShoppingBag, Users } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
-import { SpotlightCard } from "@/components/spotlight-card";
 import { Reveal } from "@/components/reveal";
 import { Tag } from "@/components/tag";
 import { WhatsappIcon } from "@/components/icons/whatsapp-icon";
 import { DashboardDemo } from "@/components/dashboard-demo";
-import { CarSearchDemo, CmsDemo } from "@/components/brand-demos";
+import { CarSearchDemo, CmsDemo, ShopDemo } from "@/components/brand-demos";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useProjects } from "@/utils/projects";
 import { cn } from "@/lib/utils";
@@ -262,65 +261,30 @@ const BrandProjects = () => {
       ],
       techs: ["Next.js", "React", "TypeScript", "C#", ".NET"],
     },
+    {
+      title: t("braveo_title"),
+      description: t("braveo_desc"),
+      url: "https://braveoshop.com.br/",
+      visual: <ShopDemo />,
+      accent: {
+        panel: "bg-gradient-to-br from-violet-500/15 via-fuchsia-500/10 to-transparent",
+        pill: "bg-violet-500/10 text-violet-700 dark:text-violet-400",
+        icon: "text-violet-600",
+      },
+      features: [
+        { icon: ShoppingBag, label: t("braveo_feature_1") },
+        { icon: CreditCard, label: t("braveo_feature_2") },
+        { icon: Database, label: t("braveo_feature_3") },
+        { icon: Gauge, label: t("braveo_feature_4") },
+      ],
+      techs: ["React", "Next.js", "Tailwind CSS", "GraphQL"],
+    },
   ];
   return (
     <div className="mt-8 space-y-8">
       {items.map((item) => (
         <Reveal key={item.title}>
           <BrandFeature {...item} />
-        </Reveal>
-      ))}
-    </div>
-  );
-};
-
-const WorkProjects = () => {
-  const { t } = useLanguage();
-  const items = [
-    {
-      key: "braveo",
-      url: "https://braveoshop.com.br/",
-      icon: ShoppingBag,
-      gradient: "from-violet-500/25 via-fuchsia-500/10 to-transparent",
-      iconColor: "text-violet-500",
-      techs: ["React", "TypeScript", "GraphQL", "C#", ".NET"],
-    },
-  ];
-
-  return (
-    <div className="grid gap-5">
-      {items.map(({ key, url, icon: Icon, gradient, iconColor, techs }, i) => (
-        <Reveal key={key} delay={i * 0.08}>
-          <SpotlightCard className="h-full">
-            <div className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${gradient}`} aria-hidden />
-            <div className="relative flex h-full flex-col p-6 md:p-7">
-              <div className="flex items-center justify-between">
-                <span className="grid size-12 place-items-center rounded-2xl border bg-background shadow-sm transition-transform duration-300 group-hover/spot:scale-110">
-                  <Icon className={`size-6 ${iconColor}`} />
-                </span>
-              </div>
-              <h3 className="mt-6 text-xl font-semibold tracking-tight">
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="after:absolute after:inset-0 after:content-['']"
-                >
-                  {t(`${key}_title`)}
-                </a>
-              </h3>
-              <p className="mt-2 text-muted-foreground text-pretty">{t(`${key}_desc`)}</p>
-              <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
-                {techs.map((tech) => (
-                  <Tag key={tech}>{tech}</Tag>
-                ))}
-              </div>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                {t("projects_visit")}
-                <ArrowUpRight className="size-4 transition-transform group-hover/spot:-translate-y-0.5 group-hover/spot:translate-x-0.5" />
-              </span>
-            </div>
-          </SpotlightCard>
         </Reveal>
       ))}
     </div>
@@ -345,11 +309,6 @@ export const Projects = () => {
         </Reveal>
 
         <BrandProjects />
-
-        <Reveal className="mt-16 mb-6">
-          <h3 className="text-lg font-semibold">{t("projects_work")}</h3>
-        </Reveal>
-        <WorkProjects />
 
         <Reveal className="mt-16 mb-6">
           <h3 className="text-lg font-semibold">{t("projects_more")}</h3>
