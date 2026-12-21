@@ -247,8 +247,8 @@ export const translations: Translations = {
   outcome_4_desc: { pt: "Links de pagamento e lembretes sem esforço", en: "Payment links and reminders, effortlessly" },
   flamengo_title: { pt: "Flamengo · Hub Digital", en: "Flamengo · Digital Hub" },
   flamengo_desc: {
-    pt: "Hub digital do Clube de Regatas do Flamengo. Atuei no desenvolvimento web do site oficial e no CMS que a equipe do clube usa para publicar e gerenciar conteúdo para milhões de torcedores.",
-    en: "Clube de Regatas do Flamengo's digital hub. I worked on web development for the official website and on the CMS the club's team uses to publish and manage content for millions of fans.",
+    pt: "Hub digital do Clube de Regatas do Flamengo. Atuo no desenvolvimento web do site oficial e no CMS que a equipe do clube usa para publicar e gerenciar conteúdo para milhões de torcedores.",
+    en: "Clube de Regatas do Flamengo's digital hub. I work on web development for the official website and on the CMS the club's team uses to publish and manage content for millions of fans.",
   },
   hero_badge: {
     pt: "Desenvolvedor Full Stack",
@@ -286,8 +286,8 @@ export const translations: Translations = {
     en: "I'm a Full Stack developer with more than six years of experience in tech. In practice, I take care of a digital product end to end: from the screen your customer sees and uses to the system running behind it, storing data, processing orders and integrating with other tools.",
   },
   about_p2: {
-    pt: "Já atuei em plataformas de marcas como Flamengo, Boca Rosa, Águia Branca e Braveo, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, para quem compra e para quem administra.",
-    en: "I've worked on platforms for brands like Flamengo, Boca Rosa, Águia Branca and Braveo, where every detail matters: a slow page or a confusing checkout means a lost customer. That's why I focus on fast, stable, easy-to-use systems, for buyers and for the people running the business.",
+    pt: "Meu trabalho está em plataformas de marcas como Flamengo, Águia Branca, Boca Rosa e Braveo, onde cada detalhe pesa: uma página lenta ou uma compra confusa é cliente perdido. Por isso, meu foco é entregar sistemas rápidos, estáveis e fáceis de usar, para quem compra e para quem administra.",
+    en: "My work is behind platforms for brands like Flamengo, Águia Branca, Boca Rosa and Braveo, where every detail matters: a slow page or a confusing checkout means a lost customer. That's why I focus on fast, stable, easy-to-use systems, for buyers and for the people running the business.",
   },
 
 
@@ -352,8 +352,8 @@ export const translations: Translations = {
 
   // Projetos
   projects_subtitle: {
-    pt: "Produtos próprios e plataformas de grandes marcas em que atuei.",
-    en: "My own products and platforms for major brands I've worked on.",
+    pt: "Produtos próprios e projetos para grandes marcas.",
+    en: "My own products and projects for major brands.",
   },
   projects_work: { pt: "Também atuei em", en: "I've also worked on" },
   projects_visit: { pt: "Visitar site", en: "Visit website" },
@@ -361,8 +361,8 @@ export const translations: Translations = {
   project_role: { pt: "Minha atuação", en: "My role" },
   aguia_title: { pt: "Águia Branca Seminovos", en: "Águia Branca Seminovos" },
   aguia_desc: {
-    pt: "Plataforma de venda de veículos seminovos do Grupo Águia Branca. Atuei no desenvolvimento da experiência de busca e compra, do front ao back.",
-    en: "Used-car sales platform from Grupo Águia Branca. I worked on the search and buying experience, from frontend to backend.",
+    pt: "Plataforma de venda de veículos seminovos do Grupo Águia Branca. Atuo no desenvolvimento da experiência de busca e compra, do front ao back.",
+    en: "Used-car sales platform from Grupo Águia Branca. I work on the search and buying experience, from frontend to backend.",
   },
   braveo_title: { pt: "Braveo Marketplace", en: "Braveo Marketplace" },
   braveo_desc: {
